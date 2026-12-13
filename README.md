@@ -18,11 +18,11 @@
 
 ## 安装
 
-`v1.8.0` 接受 DSH `0.2.2-rc.1` 至 `rc.5` 五个确切版本。未列出的版本请勿用豁免强装。见[兼容性说明](docs/compatibility.md#中文)。
+`v1.8.1` 接受 DSH `0.2.2-rc.1` 至 `rc.5` 以及 `0.3.0-rc.1` 六个确切版本。其中 `0.3.0-rc.1` 只核到模块齐备（加载层），完整集成矩阵尚未在该版重跑——长期使用前请自行按 `VERIFICATION.md` 复跑。未列出的版本请勿用豁免强装。见[兼容性说明](docs/compatibility.md#中文)。
 
 ```sh
 # 当前正式版 / current release
-dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.0
+dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.1
 ```
 
 或者从 [Releases](https://github.com/lxy0714/dsh-omni-mode/releases) 下载固定版本 TGZ 后，通过 DSH 插件管理器添加。桌面用户使用应用自己的插件管理器及实际 profile，不要把 `web` 原样套到所有部署。

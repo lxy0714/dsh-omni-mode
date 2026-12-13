@@ -4,6 +4,15 @@
 
 ## 中文
 
+### 1.8.1 — 兼容门禁纳入 DSH 0.3.0-rc.1
+
+- 兼容门禁在原有五版之后追加第六个确切版本 `0.3.0-rc.1`：`engines.dsh` 现为 `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1`。功能、`omni` 预设 ID、权限边界与外发边界均未改动。
+- **纳入口径弱于其他五版，必须如实区分**：本次仅核实「`cordis.patch.yml` 引用的 29 个宿主模块在 `0.3.0-rc.1` 中全部仍然存在」（加载层），**没有**在该版本重跑预设激活、11 个技能逐字加载、选档、自适应切换、手动压缩事务、服务隔离与独立进程恢复。按本项目既有标准，这不构成「已验证兼容」。
+- 因此 `docs/compatibility.md` 为 `0.3.0-rc.1` 单独写明口径差异，并要求长期使用前按 `VERIFICATION.md` 自行复跑；完整集成通过后应把该行改成「已运行完整集成」。
+- `scripts/verify-package.mjs` 的冻结清单同步更新：`compatibleDsh` 增加 `0.3.0-rc.1`；`rejected` 增加 `0.3.0-rc.0`、`0.3.0-rc.2`、`0.3.0`，维持「精确枚举、拒绝相邻未测变体」的既有风格。
+- 开发依赖与 lock 同步到 `@deepseek-ai/dsh@0.3.0-rc.1`；Node 受支持下限仍为 `>=24.9.0`。
+- 历史标签 `v1.7.0`、`v1.8.0` 不改写；`v1.8.0` 仍保持原五版门禁。
+
 ### 1.8.0 — 同一预设的阶段 B / C（正式版）
 
 - 20 个本地操作、32 个目录条目；新增精确游戏算术、声明图影响、标准 Markdown 核验，以及交付回执、游戏构建清单、小说伏笔、供给引文与可撤回风格建议。`verified` 仍仅指本地契约。
@@ -107,6 +116,15 @@
 - 引入跨项目规划、能力发现、执行、验证和交付规则。
 
 ## English
+
+### 1.8.1 — compatibility gate admits DSH 0.3.0-rc.1
+
+- The gate now enumerates a sixth exact version after the original five: `engines.dsh` becomes `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1`. Feature set, the `omni` preset ID, authority boundaries and external-sending boundaries are unchanged.
+- **This admission is weaker than the other five and is labelled as such**: only module availability was checked — all 29 Host modules referenced by `cordis.patch.yml` still exist in `0.3.0-rc.1` (the load layer). Preset activation, verbatim loading of all 11 skills, reasoning selection, adaptive switching, the manual compaction transaction, service isolation and independent-process resume were **not** re-run on that version. Under this project's existing standard that is not "verified compatible".
+- `docs/compatibility.md` therefore states the difference for `0.3.0-rc.1` explicitly and asks for a `VERIFICATION.md` re-run before long-term use; once full integration passes, that row should become "full integration run".
+- The frozen census in `scripts/verify-package.mjs` is updated in step: `compatibleDsh` gains `0.3.0-rc.1`; `rejected` gains `0.3.0-rc.0`, `0.3.0-rc.2` and `0.3.0`, keeping the existing "enumerate exactly, refuse adjacent untested variants" style.
+- Development dependency and lock move to `@deepseek-ai/dsh@0.3.0-rc.1`; the supported Node floor stays `>=24.9.0`.
+- Historical tags `v1.7.0` and `v1.8.0` are not rewritten; `v1.8.0` keeps its original five-version gate.
 
 ### 1.8.0 — Phases B / C in the same preset (stable)
 

@@ -36,7 +36,13 @@ assert(acceptedDsh,'engines.dsh must be a valid semver range');
 assert(semver.satisfies(official.version,manifest.engines.dsh,{includePrerelease:true}),`tested ${official.version} is outside the declared range ${manifest.engines.dsh}`);
 // Enumerate exact version precedences. A continuous interval would also admit
 // untested nested prereleases such as rc.4.1. Each run exercises one actual SDK.
-const compatibleDsh=['0.2.2-rc.1','0.2.2-rc.2','0.2.2-rc.3','0.2.2-rc.4','0.2.2-rc.5'];
+// v1.8.1 adds 0.3.0-rc.1 to the census. Note: at the time of the 1.8.1 manifest
+// bump the 0.3.0-rc.1 entry was verified only to the extent that every module
+// cordis.patch.yml references still ships in that Host; the full preset
+// activation / skill-load / reasoning-pick / compaction / service-isolation
+// matrix was NOT re-run on 0.3.0-rc.1. Treat 0.3.0-rc.1 as load-compatible, and
+// upgrade this comment (plus docs/compatibility.md) once a real run passes.
+const compatibleDsh=['0.2.2-rc.1','0.2.2-rc.2','0.2.2-rc.3','0.2.2-rc.4','0.2.2-rc.5','0.3.0-rc.1'];
 assert.equal(manifest.engines.dsh,compatibleDsh.join(' || '),'engines.dsh must enumerate the compatibility census');
 const {evaluatePluginCompatibility,getDshRuntimeVersion}=await import(pathToFileURL(host.resolve('@deepseek-ai/dsh-app-boot')));
 assert.equal(getDshRuntimeVersion(),official.version,'DSH CLI and app-boot must be the same version');
@@ -44,7 +50,10 @@ assert.equal(evaluatePluginCompatibility(manifest),undefined,'the selected offic
 for(const accepted of compatibleDsh){
  assert.equal(evaluatePluginCompatibility(manifest,{},accepted),undefined,`engines.dsh must admit ${accepted}`);
 }
-for(const rejected of ['0.2.1-rc.5','0.2.2-alpha.3','0.2.2-rc.0','0.2.2-rc.1.1','0.2.2-rc.4.1','0.2.2-rc.5.1','0.2.2-rc.6','0.2.2','0.2.3-rc.1']){
+// 0.3.0-rc.0 and 0.3.0-rc.2 are the nested/prerelease neighbours that a
+// continuous interval would have admitted by accident; the census must still
+// refuse them so "wider range" can never be mistaken for "verified support".
+for(const rejected of ['0.2.1-rc.5','0.2.2-alpha.3','0.2.2-rc.0','0.2.2-rc.1.1','0.2.2-rc.4.1','0.2.2-rc.5.1','0.2.2-rc.6','0.2.2','0.2.3-rc.1','0.3.0-rc.0','0.3.0-rc.2','0.3.0']){
  const result=evaluatePluginCompatibility(manifest,{},rejected);
  assert.equal(result?.exempted,false,`engines.dsh must reject ${rejected} without exemption`);
  assert.equal(result?.requirements['engines.dsh'],manifest.engines.dsh,`expected the manifest gate to reject ${rejected}`);

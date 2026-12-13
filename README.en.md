@@ -16,11 +16,11 @@ Previous versions remain available by tag. Check each version's Host compatibili
 
 ## Install
 
-`v1.8.0` supports exactly five DSH versions, `0.2.2-rc.1` through `rc.5`. Do not use exemptions to force unsupported versions. See [Compatibility](docs/compatibility.md#english).
+`v1.8.1` supports six exact DSH versions: `0.2.2-rc.1` through `rc.5`, plus `0.3.0-rc.1`. For `0.3.0-rc.1` only module availability (the load layer) was checked; the full integration matrix was not re-run on that version — re-run `VERIFICATION.md` yourself before long-term use. Do not use exemptions to force unsupported versions. See [Compatibility](docs/compatibility.md#english).
 
 ```sh
 # current release
-dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.0
+dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.1
 ```
 
 Or download the fixed-version TGZ from [Releases](https://github.com/lxy0714/dsh-omni-mode/releases) and add it through the Harness plugin manager. Use your actual profile; desktop applications should use their own plugin-management entry point.
