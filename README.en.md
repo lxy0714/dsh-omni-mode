@@ -6,7 +6,7 @@ A cross-project, quality-first native agent preset: understand the goal, plan wh
 
 ## Current update status
 
-**Stable `v1.8.0`**: the same `omni` preset, with 20 local operations and 32 catalog entries. Adds exact game arithmetic, engineering impact analysis, Markdown auditing, delivery receipts, game build checklists, narrative threads, positional quotations and reversible style suggestions. The default environment passes 614 repository tests (624 total, 10 require explicit media setup), including 287 capability contract tests. See the [release notes](docs/release-notes.md#english).
+**Current release `v1.8.2` (compatibility update)**: the feature baseline remains `v1.8.0` — the same `omni` preset, with 20 local operations and 32 catalog entries. The default environment passes 614 repository tests (624 total, 10 require explicit media setup), including 287 capability contract tests. `v1.8.2` admits DSH `0.3.0-rc.2` to the tested compatibility gate: the dev dependency and lock move to that exact version, and on Node `24.22.3` the full preset integration passed against the real rc.2 Host with deterministic local mock inference (creation plus cross-process resume); local capability contract evidence was regenerated. See the [release notes](docs/release-notes.md#english).
 
 Retains ten on-demand domain skills, a capability index with four maturity states, and a code-driven 2D SVG/PNG/GIF/MP4 pipeline that uses no image or video generation models.
 
@@ -16,11 +16,11 @@ Previous versions remain available by tag. Check each version's Host compatibili
 
 ## Install
 
-`v1.8.1` supports six exact DSH versions: `0.2.2-rc.1` through `rc.5`, plus `0.3.0-rc.1`. For `0.3.0-rc.1` only module availability (the load layer) was checked; the full integration matrix was not re-run on that version — re-run `VERIFICATION.md` yourself before long-term use. Do not use exemptions to force unsupported versions. See [Compatibility](docs/compatibility.md#english).
+`v1.8.2` supports seven exact DSH versions: `0.2.2-rc.1` through `rc.5`, `0.3.0-rc.1`, and `0.3.0-rc.2`, with Node.js `^24.22.3 || >=26.13.1` (matching DSH `0.3.0-rc.2`). `0.3.0-rc.1` was checked only for module availability (the load layer); `0.3.0-rc.2` passed the compatibility gate, full preset integration and capability contract tests, with deterministic local mock inference and no real-provider acceptance. Do not use exemptions to force unsupported versions; users on older Node 24.9–24.21 or older DSH lines can stay on `v1.8.1`. See [Compatibility](docs/compatibility.md#english).
 
 ```sh
 # current release
-dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.1
+dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.2
 ```
 
 Or download the fixed-version TGZ from [Releases](https://github.com/lxy0714/dsh-omni-mode/releases) and add it through the Harness plugin manager. Use your actual profile; desktop applications should use their own plugin-management entry point.

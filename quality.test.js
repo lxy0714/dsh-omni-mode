@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { apply, initializeQuality, strongestEffort } from './quality.js';
 import { spawnSync } from 'node:child_process';
-import { isolatedTestEnv, skillBody, verifyNodeGate, verifyLockMetadata } from './scripts/test-runtime.mjs';
+import { isolatedTestEnv, runtimeSemver, skillBody, verifyNodeGate, verifyLockMetadata } from './scripts/test-runtime.mjs';
 
 const reasoning = { efforts: [
   { id: 'provider-medium', name: 'Medium' },
@@ -152,13 +152,25 @@ test('lock root versions/engines and known ACP SDK tarball metadata stay consist
     assert.throws(()=>verifyLockMetadata(manifest,bad),/Lock root|ACP SDK/);
   }
 });
-test('Node compatibility rejects weak public gates, old runtimes and unknown range formats',()=>{
-  assert.equal(verifyNodeGate('>=24.9.0','>=24.9.0','24.9.0'),'>=24.9.0');
-  assert.equal(verifyNodeGate('>=24.10.0','>=24.9.0','25.0.0'),'>=24.10.0');
-  assert.throws(()=>verifyNodeGate('>=22.16.0','>=24.9.0','24.10.0'),/below the official/);
-  assert.throws(()=>verifyNodeGate('>=24.9.0','>=24.9.0','24.8.9'),/Current Node/);
-  for(const range of ['^24.9.0','>=24.9.0 <26',undefined])assert.throws(()=>verifyNodeGate(range,'>=24.9.0','24.10.0'),/Unsupported/);
-  assert.throws(()=>verifyNodeGate('>=24.9.0','^24.9.0','24.10.0'),/Unsupported/);
+test('Node compatibility accepts compound official ranges and rejects weak public gates, old runtimes and invalid ranges',()=>{
+  const semver=runtimeSemver();
+  assert.equal(verifyNodeGate('>=24.9.0','>=24.9.0',semver,'24.9.0'),'>=24.9.0');
+  assert.equal(verifyNodeGate('>=24.10.0','>=24.9.0',semver,'25.0.0'),'>=24.10.0');
+  assert.throws(()=>verifyNodeGate('>=22.16.0','>=24.9.0',semver,'24.10.0'),/outside the official/);
+  assert.throws(()=>verifyNodeGate('>=24.9.0','>=24.9.0',semver,'24.8.9'),/Current Node/);
+  for(const range of [undefined,'not a range','24..22']){
+    assert.throws(()=>verifyNodeGate(range,'>=24.9.0',semver,'24.10.0'),/Package engines\.node must be a valid semver range/);
+  }
+  assert.throws(()=>verifyNodeGate('>=24.9.0',undefined,semver,'24.10.0'),/Official DSH engines\.node must be a valid semver range/);
+  assert.throws(()=>verifyNodeGate('>=24.9.0','>=24.9.0',undefined,'24.10.0'),/requires the semver module/);
+  // DSH 0.3.0-rc.2 declares two allowed Node lines. The plugin mirrors that
+  // compound range, accepts both floors, and rejects a broader declaration.
+  const rc2='^24.22.3 || >=26.13.1';
+  assert.equal(verifyNodeGate(rc2,rc2,semver,'24.22.3'),rc2);
+  assert.equal(verifyNodeGate(rc2,rc2,semver,'26.13.1'),rc2);
+  assert.throws(()=>verifyNodeGate(rc2,rc2,semver,'24.21.0'),/Current Node/);
+  assert.throws(()=>verifyNodeGate(rc2,rc2,semver,'26.13.0'),/Current Node/);
+  assert.throws(()=>verifyNodeGate('>=24.9.0',rc2,semver,'24.22.3'),/outside the official/);
 });
 test('skill expected body strips only frontmatter and native trim, preserving inner bytes',()=>{
   assert.equal(skillBody('---\r\nname: grilling\r\ndescription: fixture\r\n---\r\n \r\nA  design tree\r\n  B\r\n '),'A  design tree\r\n  B');

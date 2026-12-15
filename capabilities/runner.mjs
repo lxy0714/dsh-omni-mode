@@ -11,6 +11,11 @@ import { RUNTIME_FILES, CONTRACT_TEST_FILES } from './runtime-files.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MAX = 2 * 1024 * 1024;
 async function readBounded(file) {
+  // O_NOFOLLOW is not enforced for every kind of reparse point on Windows
+  // (opening a file symlink succeeded there during the rc.2 test run). Refuse
+  // the link explicitly before opening so the documented ELOOP contract holds
+  // on every supported platform; O_NOFOLLOW remains the POSIX race guard.
+  const entry = await fs.lstat(file); if (entry.isSymbolicLink()) fail('ELOOP', '不接受符号链接输入 / Symbolic link input is not accepted');
   const handle = await fs.open(file, constants.O_RDONLY | constants.O_NOFOLLOW);
   try { const stat = await handle.stat(); if (!stat.isFile()) fail('E_PATH', '仅接受普通文件 / Regular files only'); if (stat.size > MAX) fail('E_LIMIT', '输入超过2MiB / Input exceeds 2 MiB'); const buffer = Buffer.alloc(MAX + 1); let n = 0; while (n < buffer.length) { const r = await handle.read(buffer, n, buffer.length - n, null); if (!r.bytesRead) break; n += r.bytesRead; } if (n > MAX) fail('E_LIMIT', '输入超过2MiB / Input exceeds 2 MiB'); return buffer.subarray(0, n).toString('utf8'); } finally { await handle.close(); }
 }

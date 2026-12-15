@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { testRuntimeRequire, isolatedTestEnv, verifyNodeGate, verifyLockMetadata } from './test-runtime.mjs';
+import { testRuntimeRequire, runtimeSemver, isolatedTestEnv, verifyNodeGate, verifyLockMetadata } from './test-runtime.mjs';
 import { RUNTIME_FILES } from '../capabilities/runtime-files.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -12,14 +12,6 @@ const self=createRequire(path.join(root,'package.json'));
 
 const host=testRuntimeRequire();
 const hostRoot=path.dirname(host.resolve('@deepseek-ai/dsh/package.json'));
-// Reuse the semver the Harness itself resolves, without adding a dependency.
-const semverModule=()=>{
- for(const base of [path.join(hostRoot,'@deepseek-ai/dsh-app-boot/package.json')]){
-  try{const req=createRequire(base);return req('semver');}catch{}
- }
- return host('semver');
-};
-
 let YAML;
 try{YAML=self('yaml');}catch{YAML=host('yaml');}
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
@@ -30,19 +22,18 @@ const official=host('@deepseek-ai/dsh/package.json');
 // The Harness requires engines.dsh to be a semver *string* range and resolves it
 // with includePrerelease. The declared range must admit the version under test.
 assert.equal(typeof manifest.engines.dsh,'string','engines.dsh must be a string; the Harness rejects an array');
-const semver=semverModule();
+const semver=runtimeSemver();
 const acceptedDsh=semver.validRange(manifest.engines.dsh);
 assert(acceptedDsh,'engines.dsh must be a valid semver range');
 assert(semver.satisfies(official.version,manifest.engines.dsh,{includePrerelease:true}),`tested ${official.version} is outside the declared range ${manifest.engines.dsh}`);
 // Enumerate exact version precedences. A continuous interval would also admit
 // untested nested prereleases such as rc.4.1. Each run exercises one actual SDK.
-// v1.8.1 adds 0.3.0-rc.1 to the census. Note: at the time of the 1.8.1 manifest
-// bump the 0.3.0-rc.1 entry was verified only to the extent that every module
-// cordis.patch.yml references still ships in that Host; the full preset
-// activation / skill-load / reasoning-pick / compaction / service-isolation
-// matrix was NOT re-run on 0.3.0-rc.1. Treat 0.3.0-rc.1 as load-compatible, and
-// upgrade this comment (plus docs/compatibility.md) once a real run passes.
-const compatibleDsh=['0.2.2-rc.1','0.2.2-rc.2','0.2.2-rc.3','0.2.2-rc.4','0.2.2-rc.5','0.3.0-rc.1'];
+// v1.8.1 added 0.3.0-rc.1 on a load-only basis (module availability); its full
+// integration matrix was not re-run and that historical admission stays weaker
+// than the other entries. v1.8.2 adds 0.3.0-rc.2 after the full verification
+// workflow ran against that exact SDK with Node 24.22.3. Both 0.3.0 entries are
+// listed explicitly so an untested neighbor such as rc.3 cannot slip in.
+const compatibleDsh=['0.2.2-rc.1','0.2.2-rc.2','0.2.2-rc.3','0.2.2-rc.4','0.2.2-rc.5','0.3.0-rc.1','0.3.0-rc.2'];
 assert.equal(manifest.engines.dsh,compatibleDsh.join(' || '),'engines.dsh must enumerate the compatibility census');
 const {evaluatePluginCompatibility,getDshRuntimeVersion}=await import(pathToFileURL(host.resolve('@deepseek-ai/dsh-app-boot')));
 assert.equal(getDshRuntimeVersion(),official.version,'DSH CLI and app-boot must be the same version');
@@ -50,15 +41,16 @@ assert.equal(evaluatePluginCompatibility(manifest),undefined,'the selected offic
 for(const accepted of compatibleDsh){
  assert.equal(evaluatePluginCompatibility(manifest,{},accepted),undefined,`engines.dsh must admit ${accepted}`);
 }
-// 0.3.0-rc.0 and 0.3.0-rc.2 are the nested/prerelease neighbours that a
-// continuous interval would have admitted by accident; the census must still
-// refuse them so "wider range" can never be mistaken for "verified support".
-for(const rejected of ['0.2.1-rc.5','0.2.2-alpha.3','0.2.2-rc.0','0.2.2-rc.1.1','0.2.2-rc.4.1','0.2.2-rc.5.1','0.2.2-rc.6','0.2.2','0.2.3-rc.1','0.3.0-rc.0','0.3.0-rc.2','0.3.0']){
+// 0.3.0-rc.0, rc.2.1 and rc.3 are the nested/prerelease neighbours that a
+// continuous interval or a prefix match would have admitted by accident; the
+// census must still refuse them so "wider range" can never be mistaken for
+// "verified support".
+for(const rejected of ['0.2.1-rc.5','0.2.2-alpha.3','0.2.2-rc.0','0.2.2-rc.1.1','0.2.2-rc.4.1','0.2.2-rc.5.1','0.2.2-rc.6','0.2.2','0.2.3-rc.1','0.3.0-rc.0','0.3.0-rc.2.1','0.3.0-rc.3','0.3.0']){
  const result=evaluatePluginCompatibility(manifest,{},rejected);
  assert.equal(result?.exempted,false,`engines.dsh must reject ${rejected} without exemption`);
  assert.equal(result?.requirements['engines.dsh'],manifest.engines.dsh,`expected the manifest gate to reject ${rejected}`);
 }
-verifyNodeGate(manifest.engines.node,official.engines.node);
+verifyNodeGate(manifest.engines.node,official.engines.node,semver);
 verifyLockMetadata(manifest,JSON.parse(fs.readFileSync(path.join(root,'package-lock.json'),'utf8')));
 assert.equal(manifest.repository.url,'git+https://github.com/lxy0714/dsh-omni-mode.git');
 for(const file of ['quality.js','adaptive.js','pool.js','LICENSE','THIRD_PARTY_NOTICES.md','README.md','README.en.md','CHANGELOG.md'])assert(fs.existsSync(path.join(root,file)),file);

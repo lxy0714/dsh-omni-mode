@@ -6,15 +6,17 @@
 
 | 组件 | 当前范围 |
 |---|---|
-| Harness | `v1.8.1` 显式列出 DSH `0.2.2-rc.1`、`rc.2`、`rc.3`、`rc.4`、`rc.5`、`0.3.0-rc.1`。前五版运行了隔离原生 Host 集成（模拟推理）；`0.3.0-rc.1` 目前只核到「`cordis.patch.yml` 引用的 29 个宿主模块仍然齐备」这一步，**完整集成矩阵尚未在该版重跑**。历史 `v1.7.0` 标签仍沿用原 `rc.1`–`rc.3` 门禁 |
-| Node | 完整 DSH 组合的受支持下限 `24.9.0`；本机实测 `24.22.1` |
-| 平台 | 本机 Android/Ubuntu 及 GitHub Ubuntu/Node24 CI；其他平台不作已验证承诺 |
+| Harness | `v1.8.2` 显式列出 DSH `0.2.2-rc.1`、`rc.2`、`rc.3`、`rc.4`、`rc.5`、`0.3.0-rc.1`、`0.3.0-rc.2` 七个确切版本。前五版运行了隔离原生 Host 集成（模拟推理）；`0.3.0-rc.1` 只核到加载层；`0.3.0-rc.2` 在 Node `24.22.3` 上通过精确兼容门禁、完整预设集成（真实 rc.2 Host 的创建与跨进程续接，本地确定性模拟推理）与 287 项能力契约测试。历史 `v1.7.0` 标签仍沿用原 `rc.1`–`rc.3` 门禁 |
+| Node | `v1.8.2` 与 DSH `0.3.0-rc.2` 对齐：`^24.22.3 || >=26.13.1`；本次验证使用 Node `24.22.3`。`v1.8.1` 及更早版本仍保留原 `>=24.9.0` 声明 |
+| 平台 | 本次 `0.3.0-rc.2` 的本地门禁、完整预设集成与能力契约证据在 Windows + Node `24.22.3` 上运行；全量测试由 GitHub Ubuntu/Node 24 CI 矩阵执行。真实媒体渲染仍只在 Linux arm64 实测；其他平台不作已验证承诺 |
 | 模型 | 推理/容量决策依赖已声明的元数据；未知能力回退，不编造支持 |
 | 第三方插件 | 可见的普通工具可按需调用；没有逐一验证全部组合 |
 
-精确枚举可拒绝未测试的后缀变体（如 `0.2.2-rc.4.1`、`0.3.0-rc.2`）、未来 RC（如 `rc.6`）以及尚未纳入的正式 `0.2.2`、`0.3.0`。不使用兼容豁免。新 Harness 可能改变生命周期、会话或组合接口；应先隔离实测，通过后再扩展。
+精确枚举可拒绝未测试的后缀变体（如 `0.2.2-rc.4.1`、`0.3.0-rc.2.1`、`0.3.0-rc.3`）、未来 RC（如 `rc.6`）以及尚未纳入的正式 `0.2.2`、`0.3.0`。不使用兼容豁免。新 Harness 可能改变生命周期、会话或组合接口；应先隔离实测，通过后再扩展。
 
-`0.3.0-rc.1` 的纳入口径与其他五版**不同**：只验证了模块齐备（加载层），没有跑预设激活、11 个技能逐字加载、选档、手动压缩事务与服务隔离。长期使用前请按 [VERIFICATION.md](../VERIFICATION.md) 的清单在该版本上自行复跑一遍；通过后应把本行改成「已运行完整集成」，并把 `0.3.0-rc.0`、`0.3.0-rc.2`、`0.3.0` 等相邻拒绝项同步进 `scripts/verify-package.mjs`。
+`0.3.0-rc.1` 的纳入口径与其他版本**不同**：只验证了模块齐备（加载层），没有跑预设激活、11 个技能逐字加载、选档、手动压缩事务与服务隔离。长期使用前请按 [VERIFICATION.md](../VERIFICATION.md) 的清单在该版本上自行复跑一遍；历史 `v1.8.1` 标签保持原门禁不改写。
+
+`0.3.0-rc.2` 不是按加载层放行：在 Node `24.22.3` 与 `@deepseek-ai/dsh@0.3.0-rc.2` 上实际运行了兼容门禁（`scripts/verify-package.mjs`）、真实 Host 的完整预设集成（创建与独立进程续接、技能从安装包逐字加载、能力索引、自适应切换、手动压缩与服务隔离）以及 287 项本地能力契约测试；`capabilities/test-evidence.json` 已重新生成。宿主推理仍为本地确定性模拟适配器，结论仅覆盖工程/契约层，不代表真实供应商质量或个人手选在压测中的全部组合。全量仓库测试与发行包检查在 GitHub Ubuntu/Node 24 CI 及发布工作流中复核。
 
 推理档位 ID 是适配器私有值。初始化只对可识别的人类可读标签排序，传回原 ID；不更换 provider/model。恢复、清空与压缩不会重新强制设置首次选档。
 
@@ -28,15 +30,17 @@
 
 | Component | Current scope |
 |---|---|
-| Harness | `v1.8.1` explicitly lists DSH `0.2.2-rc.1`, `rc.2`, `rc.3`, `rc.4`, `rc.5`, and `0.3.0-rc.1`. The first five ran isolated native Host integration with mock inference; `0.3.0-rc.1` was only checked for module availability (all 29 Host modules referenced by `cordis.patch.yml` still ship), **the full integration matrix was not re-run on it**. The historical `v1.7.0` tag retains its original `rc.1`–`rc.3` gate |
-| Node | Supported minimum for the full Harness composition `24.9.0`; local tests used `24.22.1` |
-| Platform | Local Android/Ubuntu and GitHub Ubuntu/Node24 CI; other platforms not claimed |
+| Harness | `v1.8.2` explicitly lists seven exact DSH versions: `0.2.2-rc.1`, `rc.2`, `rc.3`, `rc.4`, `rc.5`, `0.3.0-rc.1`, and `0.3.0-rc.2`. The first five ran isolated native Host integration with mock inference; `0.3.0-rc.1` was checked only at the load layer; `0.3.0-rc.2` passed the exact compatibility gate, full preset integration against the real rc.2 Host (creation and cross-process resume with deterministic local mock inference) and 287 capability contract tests on Node `24.22.3`. The historical `v1.7.0` tag retains its original `rc.1`–`rc.3` gate |
+| Node | `v1.8.2` aligns with DSH `0.3.0-rc.2`: `^24.22.3 || >=26.13.1`; verification used Node `24.22.3`. `v1.8.1` and earlier keep their original `>=24.9.0` declaration |
+| Platform | The local `0.3.0-rc.2` gate, full preset integration and capability evidence ran on Windows with Node `24.22.3`; the full suite is exercised by the GitHub Ubuntu/Node 24 CI matrix. Real media rendering remains validated on Linux arm64 only; other platforms are not claimed |
 | Model | Advertised metadata required for reasoning/capacity decisions; unknown data falls back, without inventing support |
 | Third-party plugins | Generic visible tools can coexist; all combinations are not tested |
 
-The exact list rejects untested suffixes (e.g. `0.2.2-rc.4.1`, `0.3.0-rc.2`), future RCs (e.g. `rc.6`), and the unlisted stable `0.2.2` and `0.3.0`. No compatibility exemptions are used. A future Harness upgrade may change lifecycle, session or composition contracts; update the gate only after isolation testing.
+The exact list rejects untested suffixes (e.g. `0.2.2-rc.4.1`, `0.3.0-rc.2.1`, `0.3.0-rc.3`), future RCs (e.g. `rc.6`), and the unlisted stable `0.2.2` and `0.3.0`. No compatibility exemptions are used. A future Harness upgrade may change lifecycle, session or composition contracts; update the gate only after isolation testing.
 
-`0.3.0-rc.1` is admitted on a **weaker basis** than the other five: only module availability (the load layer) was checked, not preset activation, verbatim loading of all 11 skills, reasoning selection, the manual compaction transaction or service isolation. Before relying on it long-term, re-run the [VERIFICATION.md](../VERIFICATION.md) checklist on that version yourself; once it passes, change this row to "full integration run" and add the adjacent rejects (`0.3.0-rc.0`, `0.3.0-rc.2`, `0.3.0`) to `scripts/verify-package.mjs`.
+`0.3.0-rc.1` is admitted on a **weaker basis** than the other versions: only module availability (the load layer) was checked, not preset activation, verbatim loading of all 11 skills, reasoning selection, the manual compaction transaction or service isolation. Before relying on it long-term, re-run the [VERIFICATION.md](../VERIFICATION.md) checklist on that version yourself; the historical `v1.8.1` tag keeps its original gate unchanged.
+
+`0.3.0-rc.2` is not a load-only admission. On Node `24.22.3` with `@deepseek-ai/dsh@0.3.0-rc.2`, the compatibility gate (`scripts/verify-package.mjs`), full preset integration in the real Host (creation and independent-process resume, verbatim skills loaded from the installed package, capability index, adaptive switching, manual compaction and service isolation) and 287 local capability contract tests were actually run; `capabilities/test-evidence.json` was regenerated. Host inference remains a deterministic local mock adapter: the result covers engineering and local contracts, not real-provider quality or every combination under stress. The full repository suite and packed-artifact checks are verified by the GitHub Ubuntu/Node 24 CI and release workflow.
 
 Reasoning effort IDs are opaque. Initialization ranks only recognizable advertised human labels and passes the original ID unchanged. It does not switch provider/model. Resume, clear and compact do not reapply the fresh-agent default.
 

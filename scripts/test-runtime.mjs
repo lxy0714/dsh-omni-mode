@@ -52,21 +52,30 @@ export function verifyLockMetadata(manifest, lock) {
   }
 }
 
-export function verifyNodeGate(declared, official, current = process.versions.node) {
-  const minimum = range => {
-    const match = /^>=(\d+)\.(\d+)\.(\d+)$/.exec(range ?? '');
-    if (!match) throw new Error('Unsupported Node engine range; update the explicit compatibility verifier');
-    return match.slice(1).map(Number);
-  };
-  const compare = (a, b) => {
-    for (let index = 0; index < 3; index++) if (a[index] !== b[index]) return a[index] - b[index];
-    return 0;
-  };
-  const own = minimum(declared), required = minimum(official);
-  if (compare(own, required) < 0) throw new Error('Public Node minimum is below the official DSH CLI requirement');
-  if (!/^\d+\.\d+\.\d+$/.test(current)) throw new Error('Unsupported current Node version format');
-  if (compare(current.split('.').map(Number), own) < 0) throw new Error('Current Node does not satisfy the package Node minimum');
+export function verifyNodeGate(declared, official, semver, current = process.versions.node) {
+  if (!semver || typeof semver.satisfies !== 'function' || typeof semver.subset !== 'function') {
+    throw new Error('verifyNodeGate requires the semver module resolved by the tested Harness');
+  }
+  const options = { includePrerelease: true };
+  if (typeof declared !== 'string' || !semver.validRange(declared, options)) throw new Error('Package engines.node must be a valid semver range');
+  if (typeof official !== 'string' || !semver.validRange(official, options)) throw new Error('Official DSH engines.node must be a valid semver range');
+  if (!semver.valid(current)) throw new Error('Unsupported current Node version format');
+  if (!semver.satisfies(current, declared, options)) throw new Error('Current Node does not satisfy the package Node requirement');
+  if (!semver.satisfies(current, official, options)) throw new Error('Current Node does not satisfy the official DSH CLI requirement');
+  // A wider public range could let npm install the plugin on a Node version
+  // that the tested Harness itself refuses. Keep the declared range a subset
+  // of the official one; both sides may be compound ranges (e.g. LTS || newer).
+  if (!semver.subset(declared, official, options)) throw new Error('Public Node range allows versions outside the official DSH CLI requirement');
   return declared;
+}
+
+// Reuse the semver the tested Harness resolves, without adding a dependency.
+// DSH keeps it beside app-boot rather than as a direct dependency of the CLI.
+export function runtimeSemver() {
+  const host = testRuntimeRequire();
+  const hostRoot = path.dirname(host.resolve('@deepseek-ai/dsh/package.json'));
+  try { return createRequire(path.join(hostRoot, '@deepseek-ai/dsh-app-boot/package.json'))('semver'); }
+  catch { return host('semver'); }
 }
 
 export function testRuntimeRequire() {

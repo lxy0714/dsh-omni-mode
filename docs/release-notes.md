@@ -1,59 +1,67 @@
-# 全能模式 / Omni mode v1.8.0
+# 全能模式 / Omni mode v1.8.2
 
-<!-- dsh-release: ready v1.8.0 -->
+<!-- dsh-release: ready v1.8.2 -->
 
 [中文](#中文) · [English](#english)
 
 ## 中文
 
-`v1.8.0` 继续使用同一个 `dsh-omni-mode` 包和 `omni` 预设。能力索引现有 **20 个本地操作、32 个条目**，区分本地契约、领域方法和外部依赖。
+`v1.8.2` 是一次**兼容性更新**：功能、`omni` 预设 ID、20 个本地操作、32 个能力目录条目、权限边界与外发边界都与 `v1.8.0` 基线相同。唯一的目标是让这个预设正式支持 **DSH `0.3.0-rc.2`**。
 
-- **游戏**：有理数离线收益与成长曲线；按目标、版本及制品核对必测清单。
-- **工程**：按声明依赖与覆盖分析影响面；按候选摘要核对必需交付回执。
-- **文档**：使用固定版本的标准解析器核验所供 Markdown 结构、引用与交叉链接。
-- **小说与研究**：按披露顺序核对伏笔回收；逐字检查所供片段的引文位置。
-- **个性化**：经明确同意生成可撤回的临时风格建议；不自动应用或写入记忆。
+### 本版变更
+
+- **兼容门禁**：`engines.dsh` 显式列出 `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2`。保留精确枚举，不加入未测试的 `0.3.0-rc.2.1`、`0.3.0-rc.3` 或正式 `0.3.0`。
+- **Node 运行时门槛**：与 DSH `0.3.0-rc.2` 对齐为 `^24.22.3 || >=26.13.1`。验证使用 Node `24.22.3`；仍停留在旧 Node 24.9–24.21 的用户可继续使用 `v1.8.1`。
+- **实测 rc.2**：在真实 DSH `0.3.0-rc.2` Host 上完成完整预设集成——创建会话、独立进程续接、从安装包逐字加载 `grilling` / `omni-method` 与 10 个领域技能（合计 13 个 `SKILL.md`）、能力索引、本地运行器、自适应切换、手动压缩与服务隔离全部通过。推理使用仓库自带的本地确定性模拟适配器，**没有调用真实付费模型**。
+- **契约证据**：Node `24.22.3` 下重新运行并生成 `capabilities/test-evidence.json`：287 项本地能力契约测试全部通过，47 个输入哈希与 `packageVersion: 1.8.2` 一致。
+- **修复**：Windows 上能力 CLI 现在会在打开输入前用 `lstat` 明确拒绝符号链接并返回 `ELOOP`（此前 `O_NOFOLLOW` 在 Windows 对文件符号链接未生效，会跟随链接）；POSIX 的 `O_NOFOLLOW` 竞态防护保留。新增针对复合 Node 范围的单元测试。
+- **开发依赖与 CI**：`@deepseek-ai/dsh` 开发依赖和 lock 升级到 `0.3.0-rc.2`；CI Node 矩阵改为 `24.22.3` 与 `24`。历史标签 `v1.7.0`、`v1.8.0`、`v1.8.1` 均未改写。
 
 ### 安装
 
-需要 Node.js `>=24.9.0`，以及 DSH `0.2.2-rc.1` 至 `0.2.2-rc.5` 五个确切版本之一。下载发行附件中的 TGZ，通过 DSH 插件管理器添加；也可使用以下命令，并将 `web` 替换为你的实际 profile：
+需要 Node.js `^24.22.3 || >=26.13.1`，以及以下七个确切 DSH 版本之一：`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.4`、`0.2.2-rc.5`、`0.3.0-rc.1`、`0.3.0-rc.2`。推荐使用 `0.3.0-rc.2`。下载本页附件中的 TGZ 后通过 DSH 插件管理器添加；也可运行以下命令，并把 `web` 替换成你实际使用的 profile：
 
 ```sh
-dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.0
+dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.2
 ```
 
-重启 DSH 引擎后新建对话，选择「全能模式」。旧包若也声明 `omni`，请先用插件管理器移除旧包。通过 GitHub 分发，不发布到 npm。
+重启 DSH 引擎后新建对话，选择「全能模式」。旧本地包若也声明 `omni`，请先通过插件管理器移除。通过 GitHub 分发，不发布到 npm。
 
 ### 验证范围
 
-- 默认环境 614 项仓库测试通过，其中 287 项能力契约测试。配置渲染依赖后，624 项全过；23 项媒体测试通过，在 Linux arm64 从解包制品生成并验证了中文 SVG、PNG、GIF 和 MP4。
-- 五个 DSH 版本均通过兼容门禁、隔离宿主创建与跨进程续接、解包消费验证。宿主集成使用本地模拟推理；本地检查不等于外部服务、生产部署或真机验收。
+- 本机（Windows + Node `24.22.3`）对 DSH `0.3.0-rc.2` 实际运行并通过：精确兼容门禁与包清单校验、文档一致性检查、真实 Host 完整预设集成（创建与跨进程续接，模拟推理）、287 项本地能力契约测试并重新生成证据。
+- 真实供应商模型、外部付费服务、长期负载、所有第三方插件组合不在本次验证范围；工程集成通过不等于真实模型效果已被证明。功能基线 `v1.8.0` 的 614 项默认环境测试记录、完整渲染测试与行为证据见[验证分层](verification.md)与[增强证据](enhancement-evidence.md)。
+- 全量仓库测试、打包与解包消费检查由 GitHub Ubuntu/Node 24 CI 和发布工作流在发布前执行。
 
-[使用说明](https://github.com/lxy0714/dsh-omni-mode/blob/v1.8.0/docs/README.md#中文) · [能力清单](https://github.com/lxy0714/dsh-omni-mode/blob/v1.8.0/capabilities/README.md) · [校验和与发行包](https://github.com/lxy0714/dsh-omni-mode/releases/tag/v1.8.0)
+[使用说明](https://github.com/lxy0714/dsh-omni-mode/blob/v1.8.2/docs/README.md#中文) · [能力清单](https://github.com/lxy0714/dsh-omni-mode/blob/v1.8.2/capabilities/README.md) · [校验和与发行包](https://github.com/lxy0714/dsh-omni-mode/releases/tag/v1.8.2)
 
 ## English
 
-`v1.8.0` continues the same `dsh-omni-mode` package and `omni` preset. The catalog now has **20 local operations and 32 entries**, separating local contracts, specialist methods and external dependencies.
+`v1.8.2` is a **compatibility update**. Features, the `omni` preset ID, the 20 local operations, 32 capability catalog entries, authority boundaries and external-sending boundaries are unchanged from the `v1.8.0` baseline. Its sole goal is to make the preset officially support **DSH `0.3.0-rc.2`**.
 
-- **Games:** exact offline rewards and growth curves; required-test checklists bound to the declared target, build and artifact.
-- **Engineering:** declared dependency and coverage impact analysis; required delivery receipts bound to one candidate digest.
-- **Documents:** a pinned standard parser audits supplied Markdown structure, references and cross-links.
-- **Fiction and research:** match setup and payoff in disclosure order; check literal quotations at a specified location in supplied excerpts.
-- **Personalization:** draft reversible style suggestions with explicit consent, without applying rules or writing memory.
+### What changed
+
+- **Compatibility gate**: `engines.dsh` now explicitly enumerates `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2`. The exact enumeration is preserved; untested `0.3.0-rc.2.1`, `0.3.0-rc.3` and stable `0.3.0` remain excluded.
+- **Node runtime floor**: aligned with DSH `0.3.0-rc.2` as `^24.22.3 || >=26.13.1`. Verification used Node `24.22.3`; users still on older Node 24.9–24.21 can remain on `v1.8.1`.
+- **Tested on rc.2**: the full preset integration passed against the real DSH `0.3.0-rc.2` Host — session creation, independent-process resume, verbatim loading of `grilling`, `omni-method` and ten domain skills from the installed package (thirteen `SKILL.md` files in total), capability index, local runners, adaptive switching, manual compaction and service isolation. Inference used the repository's deterministic local mock adapter; **no paid real model was called**.
+- **Contract evidence**: `capabilities/test-evidence.json` was regenerated on Node `24.22.3`: all 287 local capability contract tests passed, with 47 input hashes and `packageVersion: 1.8.2`.
+- **Fix**: the Windows capability CLI now rejects a symlink input explicitly with `lstat` and returns `ELOOP` before opening (on Windows `O_NOFOLLOW` did not prevent opening a file symlink). The POSIX `O_NOFOLLOW` race guard is retained. Added unit coverage for compound Node ranges.
+- **Dev dependency and CI**: `@deepseek-ai/dsh` and the lock move to `0.3.0-rc.2`; the CI Node matrix is now `24.22.3` and `24`. Historical tags `v1.7.0`, `v1.8.0` and `v1.8.1` are not rewritten.
 
 ### Install
 
-Requires Node.js `>=24.9.0` and one of the five exact DSH versions from `0.2.2-rc.1` through `0.2.2-rc.5`. Add the release TGZ in the DSH plugin manager, or run the following command with your actual profile in place of `web`:
+Requires Node.js `^24.22.3 || >=26.13.1` and one of seven exact DSH versions: `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.4`, `0.2.2-rc.5`, `0.3.0-rc.1`, `0.3.0-rc.2`. `0.3.0-rc.2` is recommended. Download the TGZ from this release and add it in the DSH plugin manager, or run the command below with your actual profile in place of `web`:
 
 ```sh
-dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.0
+dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.2
 ```
 
-Restart the DSH engine, create a conversation and select `全能模式`. If a legacy bundle also declares `omni`, remove it through the plugin manager first. Distributed through GitHub, not npm.
+Restart the DSH engine, create a conversation and select `全能模式`. If a legacy local bundle also declares `omni`, remove it through the plugin manager first. Distributed through GitHub, not npm.
 
 ### Verification scope
 
-- The default environment passes 614 repository tests, including 287 capability contract tests. With rendering dependencies configured, all 624 pass, including 23 media checks; the extracted package produced and verified Chinese SVG, PNG, GIF and MP4 on Linux arm64.
-- All five DSH versions passed the compatibility gate, isolated Host creation and cross-process resumption, and unpacked-consumer checks. Host integration used local mock inference. Local checks do not establish external-service, production deployment or device acceptance.
+- On this machine (Windows + Node `24.22.3`) the following actually ran and passed for DSH `0.3.0-rc.2`: the exact compatibility gate and package-manifest checks, documentation consistency checks, full preset integration in the real Host (creation and cross-process resume with mock inference), and all 287 local capability contract tests with regenerated evidence.
+- Real-provider models, external paid services, long-running load and all third-party plugin combinations are outside this run; engineering integration does not establish real-model quality. See [verification layers](verification.md) and [enhancement evidence](enhancement-evidence.md) for the `v1.8.0` baseline record (614 default-environment repository tests and the full rendering/behavior evidence).
+- The complete repository suite, packaging and unpacked-consumer checks are run by the GitHub Ubuntu/Node 24 CI and the release workflow before publication.
 
-[Documentation](https://github.com/lxy0714/dsh-omni-mode/blob/v1.8.0/docs/README.md#english) · [Capability guide](https://github.com/lxy0714/dsh-omni-mode/blob/v1.8.0/capabilities/README.md) · [Archive and checksum](https://github.com/lxy0714/dsh-omni-mode/releases/tag/v1.8.0)
+[Documentation](https://github.com/lxy0714/dsh-omni-mode/blob/v1.8.2/docs/README.md#english) · [Capability guide](https://github.com/lxy0714/dsh-omni-mode/blob/v1.8.2/capabilities/README.md) · [Archive and checksum](https://github.com/lxy0714/dsh-omni-mode/releases/tag/v1.8.2)

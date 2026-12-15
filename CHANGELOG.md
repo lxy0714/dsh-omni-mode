@@ -4,6 +4,15 @@
 
 ## 中文
 
+### 1.8.2 — 兼容门禁纳入 DSH 0.3.0-rc.2（完整集成实测）
+
+- 兼容门禁在 `0.3.0-rc.1` 之后追加第七个确切版本 `0.3.0-rc.2`：`engines.dsh` 现为 `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2`。功能、`omni` 预设 ID、权限边界与外发边界均未改动；`0.3.0-rc.1` 仍保持 v1.8.1 的加载层口径，不改写历史。
+- **`0.3.0-rc.2` 的实际验证**：在 Node `24.22.3` + `@deepseek-ai/dsh@0.3.0-rc.2` 下通过 `scripts/verify-package.mjs` 精确门禁与 `scripts/check-docs.mjs`；`npm run test:host` 在真实 rc.2 Host 中通过完整预设集成——创建与独立进程续接、`grilling` 与 `omni-method` 逐字加载、10 个领域技能（合计 11 个专门技能 + 方法/访谈共 13 个 `SKILL.md`）、能力索引、本地运行器、自适应切换、手动压缩与服务隔离均通过。推理使用本地确定性模拟适配器，真实供应商仍未测。
+- **Node 门槛与证据**：`engines.node` 对齐 DSH `0.3.0-rc.2` 的 `^24.22.3 || >=26.13.1`；`scripts/test-runtime.mjs` 的 Node 门禁改用被测 Harness 的 semver 校验复合范围、当前 Node 与官方范围子集关系，替代只认 `>=x.y.z` 的正则。Node `24.22.3` 下 287 项本地能力契约测试全部通过，`capabilities/test-evidence.json` 已重新生成（47 个输入哈希，packageVersion `1.8.2`）。旧 Node 24.9–24.21 或旧 DSH 线用户可继续使用 `v1.8.1`。
+- **修复（Windows 能力 CLI）**：`capabilities/runner.mjs` 在打开输入前显式 `lstat` 拒绝符号链接并返回 `ELOOP`。此前 Windows 上 `O_NOFOLLOW` 对文件符号链接未生效，链接会被跟随；Posix 的 `O_NOFOLLOW` 竞态防护保留。新增 Node 复合范围单元测试并同步 `quality.test.js`。
+- **依赖与门禁测试**：`devDependencies` 与 `package-lock.json` 同步到 `@deepseek-ai/dsh@0.3.0-rc.2`；`scripts/verify-package.mjs` 的冻结清单加入 `0.3.0-rc.2`，拒绝相邻未测的 `0.3.0-rc.0`、`0.3.0-rc.2.1`、`0.3.0-rc.3` 与正式 `0.3.0`。CI Node 矩阵更新为 `24.22.3` 与 `24`。
+- 历史标签 `v1.7.0`、`v1.8.0`、`v1.8.1` 均不改写。
+
 ### 1.8.1 — 兼容门禁纳入 DSH 0.3.0-rc.1
 
 - 兼容门禁在原有五版之后追加第六个确切版本 `0.3.0-rc.1`：`engines.dsh` 现为 `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1`。功能、`omni` 预设 ID、权限边界与外发边界均未改动。
@@ -116,6 +125,15 @@
 - 引入跨项目规划、能力发现、执行、验证和交付规则。
 
 ## English
+
+### 1.8.2 — compatibility gate admits DSH 0.3.0-rc.2 (full integration run)
+
+- The gate now enumerates a seventh exact version after `0.3.0-rc.1`: `engines.dsh` becomes `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2`. Features, the `omni` preset ID, authority boundaries and external-sending boundaries are unchanged. `0.3.0-rc.1` keeps its v1.8.1 load-only basis; history is not rewritten.
+- **Actual verification on `0.3.0-rc.2`**: on Node `24.22.3` with `@deepseek-ai/dsh@0.3.0-rc.2`, `scripts/verify-package.mjs` passed the exact gate and `scripts/check-docs.mjs` passed. `npm run test:host` passed full preset integration in the real rc.2 Host: creation and independent-process resume, verbatim loading of `grilling` and `omni-method`, ten domain skills (eleven specialist skills plus the method/interview skills, thirteen `SKILL.md` files), capability index, local runners, adaptive switching, manual compaction and service isolation all passed. Inference uses the deterministic local mock adapter; real providers remain untested.
+- **Node floor and evidence**: `engines.node` now matches DSH `0.3.0-rc.2`: `^24.22.3 || >=26.13.1`. The Node gate in `scripts/test-runtime.mjs` now uses the tested Harness's semver to validate compound ranges, the current runtime and subset-of-official semantics instead of a `>=x.y.z` regex. All 287 local capability contract tests passed on Node `24.22.3`, and `capabilities/test-evidence.json` was regenerated (47 input hashes, packageVersion `1.8.2`). Users staying on older Node 24.9–24.21 or older DSH lines can remain on `v1.8.1`.
+- **Fix (Windows capability CLI)**: `capabilities/runner.mjs` now explicitly `lstat`s input before opening, rejecting a symbolic link with `ELOOP`. On Windows, `O_NOFOLLOW` did not stop a file symlink from being followed; the POSIX `O_NOFOLLOW` race guard is retained. Added a compound-range Node unit test and updated `quality.test.js`.
+- **Dependencies and gate tests**: `devDependencies` and `package-lock.json` move to `@deepseek-ai/dsh@0.3.0-rc.2`; the frozen census in `scripts/verify-package.mjs` adds `0.3.0-rc.2` and still rejects untested neighbours `0.3.0-rc.0`, `0.3.0-rc.2.1`, `0.3.0-rc.3` and stable `0.3.0`. CI's Node matrix is now `24.22.3` and `24`.
+- Historical tags `v1.7.0`, `v1.8.0` and `v1.8.1` are not rewritten.
 
 ### 1.8.1 — compatibility gate admits DSH 0.3.0-rc.1
 
