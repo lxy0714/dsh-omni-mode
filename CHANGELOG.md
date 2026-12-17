@@ -4,6 +4,16 @@
 
 ## 中文
 
+### 1.8.4 — DSH 0.3.0-rc.3 / rc.4 升级为完整验证
+
+- **口径升级**：`v1.8.3` 把 `0.3.0-rc.3` 与 `0.3.0-rc.4` 按「仅静态核对」纳入；本版为这两个版本各建独立 SDK 安装，实测通过完整门禁与真实 Host 预设集成，故升级为完整验证。`engines.dsh` 内容不变（仍是九个确切版本），变的是这两个条目的证据强度。
+- **实测方法**：在 Node `24.22.3` 下执行 `npm install @deepseek-ai/dsh@0.3.0-rc.3`（与 `@0.3.0-rc.4`）到各自独立目录，再以 `DSH_TEST_BASE=<该 SDK 的 package.json>` 运行 `scripts/verify-package.mjs`、`scripts/check-docs.mjs` 与 `integration.mjs`。
+- **实测结果**：三版（`0.3.0-rc.2` / `rc.3` / `rc.4`）结果一致——`verify-package` 输出 `check: PASS`（`compatibleDSH` 九项、`currentNode: 24.22.3`）；`check-docs` 输出 `documentation: PASS`（35 页双语）；`integration.mjs` exit=0，`modelCalls: 5`、`eventCount: 55`、`capabilityIndex: true`、`serviceLeaks: 0`。
+- **证据边界**：宿主推理仍为本地确定性模拟适配器，**未调用真实付费模型**；614 项全量仓库测试未在本地重跑（Windows 上耗时过长），由 GitHub Ubuntu/Node 24 CI 矩阵复核。
+- **门禁注释**：`scripts/verify-package.mjs` 的版本清单注释改为按版本记录各自的验证方式，不再把 rc.3/rc.4 描述为「未运行完整预设集成」。
+- **功能与代码零改动**：`quality.js`、`adaptive.js`、`pool.js`、`capabilities/`、`media/`、`skills/` 与 `v1.8.3` 逐字节相同。本版只改 `package.json` 的 `version`、门禁脚本注释与文档。
+- 历史标签 `v1.7.0`、`v1.8.0`、`v1.8.1`、`v1.8.2`、`v1.8.3` 均不改写。
+
 ### 1.8.3 — 兼容门禁扩展至 DSH 0.3.0-rc.3 / 0.3.0-rc.4（仅静态核对）
 
 - 兼容门禁在 `0.3.0-rc.2` 之后追加第八、九个确切版本：`engines.dsh` 现为 `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4`。功能、`omni` 预设 ID、权限边界与外发边界均未改动。

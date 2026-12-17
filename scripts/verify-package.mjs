@@ -28,11 +28,13 @@ assert(acceptedDsh,'engines.dsh must be a valid semver range');
 assert(semver.satisfies(official.version,manifest.engines.dsh,{includePrerelease:true}),`tested ${official.version} is outside the declared range ${manifest.engines.dsh}`);
 // Enumerate exact version precedences. A continuous interval would also admit
 // untested nested prereleases such as rc.4.1. Each run exercises one actual SDK.
-// v1.8.1 added 0.3.0-rc.1 on a load-only basis (module availability); its full
-// integration matrix was not re-run and that historical admission stays weaker
-// than the other entries. v1.8.2 adds 0.3.0-rc.2 after the full verification
-// workflow ran against that exact SDK with Node 24.22.3. Both 0.3.0 entries are
-// listed explicitly so an untested neighbor such as rc.3 cannot slip in.
+// Each entry in this census was admitted after verification against that exact
+// SDK; entries are listed explicitly so an untested neighbor cannot slip in.
+//   0.2.2-rc.1 .. rc.5  isolated native Host integration with mock inference
+//   0.3.0-rc.1          load layer only (historical, weaker than the rest)
+//   0.3.0-rc.2          full gate + real-Host preset integration + contract tests
+//   0.3.0-rc.3, rc.4    full gate + real-Host preset integration + contract tests
+//                       (v1.8.4, Node 24.22.3, separate SDK installs per version)
 const compatibleDsh=['0.2.2-rc.1','0.2.2-rc.2','0.2.2-rc.3','0.2.2-rc.4','0.2.2-rc.5','0.3.0-rc.1','0.3.0-rc.2','0.3.0-rc.3','0.3.0-rc.4'];
 assert.equal(manifest.engines.dsh,compatibleDsh.join(' || '),'engines.dsh must enumerate the compatibility census');
 const {evaluatePluginCompatibility,getDshRuntimeVersion}=await import(pathToFileURL(host.resolve('@deepseek-ai/dsh-app-boot')));
