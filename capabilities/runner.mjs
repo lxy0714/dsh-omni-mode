@@ -63,11 +63,25 @@ async function doctor(test) {
   const evidence = { command: 'node --test ' + testFiles.map(f => 'capabilities/' + f).join(' '), hashes, node: process.version, executed: false, supported: missingTests.length === 0, missingTests, exitCode: null };
   if (test && !missingTests.length) {
     const result = await new Promise(resolve => {
-      // Inherited NODE_TEST_CONTEXT makes a nested `node --test` exit 0 without
-      // running anything. That once let this self-check report accepted=true
-      // from inside another test run, so the variable is stripped explicitly.
-      const childEnv = { ...process.env, NODE_OPTIONS: '' };
-      delete childEnv.NODE_TEST_CONTEXT;
+      // The child must not inherit loader/instrumentation settings that could
+      // change what these contract tests actually execute:
+      //   NODE_TEST_CONTEXT  makes a nested `node --test` exit 0 having run
+      //                      nothing, which once let this self-check report
+      //                      accepted=true from inside another test run.
+      //   NODE_OPTIONS       can add --import/--require preload hooks.
+      //   NODE_PATH          can redirect a bare specifier to foreign code.
+      //   NODE_V8_COVERAGE   writes files from a run we report as read-only.
+      //   NODE_EXTRA_CA_CERTS / SSL_CERT_FILE can alter trust for any network
+      //                      access a test performs.
+      //   NODE_REPL_* / NODE_DEBUG are noisy but harmless; dropped for clarity.
+      // Stripping them keeps the reported evidence tied to the code in this
+      // package instead of to the ambient shell.
+      const childEnv = { ...process.env };
+      for (const name of [
+        'NODE_OPTIONS', 'NODE_TEST_CONTEXT', 'NODE_PATH', 'NODE_V8_COVERAGE',
+        'NODE_EXTRA_CA_CERTS', 'NODE_DEBUG', 'NODE_REPL_EXTERNAL_MODULE',
+        'SSL_CERT_FILE', 'SSL_CERT_DIR',
+      ]) delete childEnv[name];
       const child = spawn(process.execPath, ['--test', ...testFiles.map(f => path.join(HERE, f))], { cwd: path.dirname(HERE), env: childEnv, stdio: ['ignore', 'pipe', 'pipe'] });
       let output = '', timedOut = false; const collect = data => { output = (output + data).slice(-24000); }; child.stdout.on('data', collect); child.stderr.on('data', collect);
       const timer = setTimeout(() => { timedOut = true; child.kill('SIGKILL'); }, 30000);

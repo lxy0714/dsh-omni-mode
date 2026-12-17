@@ -9,7 +9,7 @@
   "accepted": true,
   "generation": {
     "generator": "capabilities/build-test-evidence.mjs --write",
-    "generatedAt": "2026-12-17T13:30:46.076Z",
+    "generatedAt": "2026-12-17T14:06:38.918Z",
     "node": "v26.12.1",
     "packageVersion": "1.8.3"
   },
@@ -19,7 +19,7 @@
     "hashes": {
       "schema.mjs": "9d2614160d7e94b752b6db4b16d9c395b8f59f053723d0ce800206734dd29704",
       "operations.mjs": "639e43d15948f3a227cf147bf24205316052c6a874cf98f63e83f99eee1ca02c",
-      "runner.mjs": "581812ca7ecfdb45b187c4364d6327cee36275e1cae0a2856cfcc43118bc934c",
+      "runner.mjs": "91641f20de17ba6c8be928d2fd01310bb983cbc7a2cd89f917f732720271d615",
       "runtime-files.mjs": "89129775aae14bc1fb37ae35596e22217a2608fd868cef931ff8bb0894d06e85",
       "catalog.json": "42e5b618208f362cd8b6981b9da0f86065a0e5d326dfe021bab9b1cf47343897",
       "game-idle.mjs": "7d39f23dbb916bf96bf4f375202ec0ed03ff06a2f5d6f16b4849b026dc597537",
@@ -80,7 +80,7 @@
       "skipped": 0,
       "todo": 0
     },
-    "outputTail": "  type: 'test'\n  ...\n# Subtest: negative consent generates neither rules nor an undo record\nok 280 - negative consent generates neither rules nor an undo record\n  ---\n  duration_ms: 0.1936\n  type: 'test'\n  ...\n# Subtest: missing or untyped consent fails rather than being inferred\nok 281 - missing or untyped consent fails rather than being inferred\n  ---\n  duration_ms: 0.6163\n  type: 'test'\n  ...\n# Subtest: a matching current declaration produces a restore draft without applying it\nok 282 - a matching current declaration produces a restore draft without applying it\n  ---\n  duration_ms: 0.2804\n  type: 'test'\n  ...\n# Subtest: stale undo or a different scope cannot overwrite the supplied current choices\nok 283 - stale undo or a different scope cannot overwrite the supplied current choices\n  ---\n  duration_ms: 0.2919\n  type: 'test'\n  ...\n# Subtest: modes require their exact field sets and never accept global scope\nok 284 - modes require their exact field sets and never accept global scope\n  ---\n  duration_ms: 1.2113\n  type: 'test'\n  ...\n# Subtest: draft does not accept free-form prompts, identities or unknown preference dimensions\nok 285 - draft does not accept free-form prompts, identities or unknown preference dimensions\n  ---\n  duration_ms: 0.2091\n  type: 'test'\n  ...\n# Subtest: direct callers cannot inject getters, proxies or sparse/non-JSON containers\nok 286 - direct callers cannot inject getters, proxies or sparse/non-JSON containers\n  ---\n  duration_ms: 0.1551\n  type: 'test'\n  ...\n# Subtest: every allowed rule tuple round-trips across distinct previous states in both scopes\nok 287 - every allowed rule tuple round-trips across distinct previous states in both scopes\n  ---\n  duration_ms: 90.2658\n  type: 'test'\n  ...\n1..287\n# tests 287\n# suites 0\n# pass 287\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4248.995\n"
+    "outputTail": "  type: 'test'\n  ...\n# Subtest: negative consent generates neither rules nor an undo record\nok 280 - negative consent generates neither rules nor an undo record\n  ---\n  duration_ms: 0.1529\n  type: 'test'\n  ...\n# Subtest: missing or untyped consent fails rather than being inferred\nok 281 - missing or untyped consent fails rather than being inferred\n  ---\n  duration_ms: 0.9644\n  type: 'test'\n  ...\n# Subtest: a matching current declaration produces a restore draft without applying it\nok 282 - a matching current declaration produces a restore draft without applying it\n  ---\n  duration_ms: 1.5477\n  type: 'test'\n  ...\n# Subtest: stale undo or a different scope cannot overwrite the supplied current choices\nok 283 - stale undo or a different scope cannot overwrite the supplied current choices\n  ---\n  duration_ms: 0.5695\n  type: 'test'\n  ...\n# Subtest: modes require their exact field sets and never accept global scope\nok 284 - modes require their exact field sets and never accept global scope\n  ---\n  duration_ms: 1.6624\n  type: 'test'\n  ...\n# Subtest: draft does not accept free-form prompts, identities or unknown preference dimensions\nok 285 - draft does not accept free-form prompts, identities or unknown preference dimensions\n  ---\n  duration_ms: 0.297\n  type: 'test'\n  ...\n# Subtest: direct callers cannot inject getters, proxies or sparse/non-JSON containers\nok 286 - direct callers cannot inject getters, proxies or sparse/non-JSON containers\n  ---\n  duration_ms: 0.1487\n  type: 'test'\n  ...\n# Subtest: every allowed rule tuple round-trips across distinct previous states in both scopes\nok 287 - every allowed rule tuple round-trips across distinct previous states in both scopes\n  ---\n  duration_ms: 71.5979\n  type: 'test'\n  ...\n1..287\n# tests 287\n# suites 0\n# pass 287\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4146.4803\n"
   },
   "operations": [
     {
