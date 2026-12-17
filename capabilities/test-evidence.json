@@ -9,9 +9,9 @@
   "accepted": true,
   "generation": {
     "generator": "capabilities/build-test-evidence.mjs --write",
-    "generatedAt": "2026-12-15T10:55:57.156Z",
-    "node": "v24.22.3",
-    "packageVersion": "1.8.2"
+    "generatedAt": "2026-12-17T13:30:46.076Z",
+    "node": "v26.12.1",
+    "packageVersion": "1.8.3"
   },
   "evidence": {
     "command": "node --test --test-reporter=tap capabilities/operations.test.mjs capabilities/runner.test.mjs capabilities/catalog.test.mjs capabilities/game-idle.test.mjs capabilities/engineering-impact.test.mjs capabilities/documents-audit.test.mjs capabilities/engineering-delivery.test.mjs capabilities/game-build-check.test.mjs capabilities/style-draft.test.mjs capabilities/research-quotes.test.mjs capabilities/fiction-threads.test.mjs",
@@ -53,7 +53,7 @@
       "fiction-threads.test.mjs": "3790c63ee92f046238d9e9b384eeed2d393e0829070d9342788ac2d5d6392790",
       "source-excerpts.json": "055644debaae3c219aa60c917b44298e5c541f5f33c52291923ab883fc5d55a7",
       "build-test-evidence.mjs": "6bc627dcf106b37344ed3f2a662d3886112bb2f104caa55c975866f15c5f619c",
-      "../package.json": "5d48931d202f4d64a632d379796cd98fc32a3e380d75dd57ff282297ffe9e98c",
+      "../package.json": "301cc67e219800c3f4dcfe5a5bad7778d46e8439209defe7c5e4c5b31c410936",
       "../skills/omni-assistant/SKILL.md": "3f37bed834b92fb8c82088831b17c1bb7a3a0253e40f8b5f9daba3756b34df20",
       "../skills/omni-business/SKILL.md": "112dd2540a24a73a2c5c9f953959fdc27a5cba2db67604e03f67468f33c944cd",
       "../skills/omni-cyber/SKILL.md": "cc6c557859f05bb5c5a482cc157943888d7df7bb456f53620c082f4e920b9206",
@@ -65,7 +65,7 @@
       "../skills/omni-personalization/SKILL.md": "d3d9cd1d5b8f7c7ef7f123f6985d5ec66e23a1e06a5fb0210a218726419c5ca0",
       "../skills/omni-research/SKILL.md": "2b5ab9dcb224e3282e0d80cd8fd0d175cdc2039ed30148265f05673e624a4acf"
     },
-    "node": "v24.22.3",
+    "node": "v26.12.1",
     "executed": true,
     "supported": true,
     "missingTests": [],
@@ -80,7 +80,7 @@
       "skipped": 0,
       "todo": 0
     },
-    "outputTail": "  type: 'test'\n  ...\n# Subtest: negative consent generates neither rules nor an undo record\nok 280 - negative consent generates neither rules nor an undo record\n  ---\n  duration_ms: 0.151\n  type: 'test'\n  ...\n# Subtest: missing or untyped consent fails rather than being inferred\nok 281 - missing or untyped consent fails rather than being inferred\n  ---\n  duration_ms: 0.3711\n  type: 'test'\n  ...\n# Subtest: a matching current declaration produces a restore draft without applying it\nok 282 - a matching current declaration produces a restore draft without applying it\n  ---\n  duration_ms: 0.1793\n  type: 'test'\n  ...\n# Subtest: stale undo or a different scope cannot overwrite the supplied current choices\nok 283 - stale undo or a different scope cannot overwrite the supplied current choices\n  ---\n  duration_ms: 0.1901\n  type: 'test'\n  ...\n# Subtest: modes require their exact field sets and never accept global scope\nok 284 - modes require their exact field sets and never accept global scope\n  ---\n  duration_ms: 0.8192\n  type: 'test'\n  ...\n# Subtest: draft does not accept free-form prompts, identities or unknown preference dimensions\nok 285 - draft does not accept free-form prompts, identities or unknown preference dimensions\n  ---\n  duration_ms: 0.1944\n  type: 'test'\n  ...\n# Subtest: direct callers cannot inject getters, proxies or sparse/non-JSON containers\nok 286 - direct callers cannot inject getters, proxies or sparse/non-JSON containers\n  ---\n  duration_ms: 0.17\n  type: 'test'\n  ...\n# Subtest: every allowed rule tuple round-trips across distinct previous states in both scopes\nok 287 - every allowed rule tuple round-trips across distinct previous states in both scopes\n  ---\n  duration_ms: 76.5573\n  type: 'test'\n  ...\n1..287\n# tests 287\n# suites 0\n# pass 287\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4814.1433\n"
+    "outputTail": "  type: 'test'\n  ...\n# Subtest: negative consent generates neither rules nor an undo record\nok 280 - negative consent generates neither rules nor an undo record\n  ---\n  duration_ms: 0.1936\n  type: 'test'\n  ...\n# Subtest: missing or untyped consent fails rather than being inferred\nok 281 - missing or untyped consent fails rather than being inferred\n  ---\n  duration_ms: 0.6163\n  type: 'test'\n  ...\n# Subtest: a matching current declaration produces a restore draft without applying it\nok 282 - a matching current declaration produces a restore draft without applying it\n  ---\n  duration_ms: 0.2804\n  type: 'test'\n  ...\n# Subtest: stale undo or a different scope cannot overwrite the supplied current choices\nok 283 - stale undo or a different scope cannot overwrite the supplied current choices\n  ---\n  duration_ms: 0.2919\n  type: 'test'\n  ...\n# Subtest: modes require their exact field sets and never accept global scope\nok 284 - modes require their exact field sets and never accept global scope\n  ---\n  duration_ms: 1.2113\n  type: 'test'\n  ...\n# Subtest: draft does not accept free-form prompts, identities or unknown preference dimensions\nok 285 - draft does not accept free-form prompts, identities or unknown preference dimensions\n  ---\n  duration_ms: 0.2091\n  type: 'test'\n  ...\n# Subtest: direct callers cannot inject getters, proxies or sparse/non-JSON containers\nok 286 - direct callers cannot inject getters, proxies or sparse/non-JSON containers\n  ---\n  duration_ms: 0.1551\n  type: 'test'\n  ...\n# Subtest: every allowed rule tuple round-trips across distinct previous states in both scopes\nok 287 - every allowed rule tuple round-trips across distinct previous states in both scopes\n  ---\n  duration_ms: 90.2658\n  type: 'test'\n  ...\n1..287\n# tests 287\n# suites 0\n# pass 287\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4248.995\n"
   },
   "operations": [
     {
