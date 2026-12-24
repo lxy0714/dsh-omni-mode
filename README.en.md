@@ -6,7 +6,7 @@ A cross-project, quality-first native agent preset: understand the goal, plan wh
 
 ## Current update status
 
-**Current release `v1.8.4` (compatibility verification complete)**: the feature baseline remains `v1.8.0` — the same `omni` preset, with 20 local operations and 32 catalog entries. The default environment passes 614 repository tests (624 total, 10 require explicit media setup), including 287 capability contract tests. `v1.8.2` admitted DSH `0.3.0-rc.2` on a **tested** basis; `v1.8.4` runs the exact compatibility gate and the full preset integration against real DSH `0.3.0-rc.3` and `0.3.0-rc.4` — **both were previously static-check only and are now fully verified**. See [Compatibility](docs/compatibility.md#english). See the [release notes](docs/release-notes.md#english).
+**Current release `v1.8.5` (DSH 0.3.0-rc.5 compatibility)**: the feature baseline remains `v1.8.0` — the same `omni` preset, with 20 local operations and 32 catalog entries. The default environment passes 614 repository tests (624 total, 10 require explicit media setup), including 287 capability contract tests. `v1.8.5` adds **DSH `0.3.0-rc.5`** as the tenth tested-compatible version: on a real rc.5 Host it passes the exact compatibility gate and the full preset integration (create/resume, verbatim loading of the 13 skills, reasoning selection, adaptive switching, manual compaction and service isolation). Earlier entries, including `0.3.0-rc.4`, keep their existing admission basis. See [Compatibility](docs/compatibility.md#english). See the [release notes](docs/release-notes.md#english).
 
 Retains ten on-demand domain skills, a capability index with four maturity states, and a code-driven 2D SVG/PNG/GIF/MP4 pipeline that uses no image or video generation models.
 
@@ -16,11 +16,11 @@ Previous versions remain available by tag. Check each version's Host compatibili
 
 ## Install
 
-`v1.8.4` supports nine exact DSH versions: `0.2.2-rc.1` through `rc.5`, `0.3.0-rc.1`, `0.3.0-rc.2`, `0.3.0-rc.3`, and `0.3.0-rc.4`, with Node.js `^24.22.3 || >=26.13.1`. Admission strength falls into **two tiers**: the first five (`0.2.2-rc.1`–`rc.5`) plus `0.3.0-rc.2`, `0.3.0-rc.3` and `0.3.0-rc.4` all ran isolated native Host integration with mock inference and the exact compatibility gate; `0.3.0-rc.1` is the sole historical load-layer admission and its original wording is preserved. `rc.3` and `rc.4` were each exercised on Node `24.22.3` against a separate install of that exact SDK via `scripts/verify-package.mjs`, `scripts/check-docs.mjs` and `integration.mjs` (real-Host preset creation, `capabilityIndex`, `serviceLeaks=0`). No entry has real-provider acceptance. See [Compatibility](docs/compatibility.md#english).
+`v1.8.5` supports ten exact DSH versions: `0.2.2-rc.1` through `rc.5`, `0.3.0-rc.1`, `0.3.0-rc.2`, `0.3.0-rc.3`, `0.3.0-rc.4` and `0.3.0-rc.5`, with Node.js `^24.22.3 || >=26.13.1`. Admission strength falls into **two tiers**: the first five (`0.2.2-rc.1`–`rc.5`) plus `0.3.0-rc.2`, `0.3.0-rc.3`, `0.3.0-rc.4` and `0.3.0-rc.5` all ran isolated native Host integration with mock inference and the exact compatibility gate; `0.3.0-rc.1` is the sole historical load-layer admission and its original wording is preserved. `rc.5` was exercised on Node `24.22.3` against a separate install of that exact SDK via `scripts/verify-package.mjs`, `scripts/check-docs.mjs` and `integration.mjs` (real-Host preset creation, `capabilityIndex`, `serviceLeaks=0`). No entry has real-provider acceptance. See [Compatibility](docs/compatibility.md#english).
 
 ```sh
 # current release
-dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.4
+dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.5
 ```
 
 Or download the fixed-version TGZ from [Releases](https://github.com/lxy0714/dsh-omni-mode/releases) and add it through the Harness plugin manager. Use your actual profile; desktop applications should use their own plugin-management entry point.

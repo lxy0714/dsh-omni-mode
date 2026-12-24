@@ -8,7 +8,7 @@
 
 ## 当前更新状态
 
-**当前发布 `v1.8.4`（兼容性验证完成）**：功能基线保持 `v1.8.0` 的同一 `omni` 预设，20 个本地操作、32 个目录条目。默认环境下 614 项仓库测试通过（共 624 项，10 项媒体测试依赖显式配置），其中 287 项能力契约测试。`v1.8.2` 把 DSH `0.3.0-rc.2` 纳入**实测**兼容门禁；`v1.8.4` 在真实 DSH `0.3.0-rc.3` 与 `0.3.0-rc.4` 上分别跑通了精确兼容门禁与完整预设集成——**这两版此前只做静态核对，现在升级为完整验证**，详见[兼容性说明](docs/compatibility.md#中文)。见[发行说明](docs/release-notes.md#中文)。
+**当前发布 `v1.8.5`（兼容 DSH 0.3.0-rc.5）**：功能基线保持 `v1.8.0` 的同一 `omni` 预设，20 个本地操作、32 个目录条目。默认环境下 614 项仓库测试通过（共 624 项，10 项媒体测试依赖显式配置），其中 287 项能力契约测试。`v1.8.5` 把 **DSH `0.3.0-rc.5`** 追加为第十个实测兼容版本：在真实 rc.5 Host 上跑通精确兼容门禁与完整预设集成（创建/续接、13 个技能逐字加载、选档、自适应切换、手动压缩与服务隔离）；`0.3.0-rc.4` 及更早条目的验证口径保持不变，详见[兼容性说明](docs/compatibility.md#中文)。见[发行说明](docs/release-notes.md#中文)。
 
 继续提供十个按需加载的领域技能、区分四种成熟度的能力索引，以及用代码制作二维 SVG/PNG/GIF/MP4 的链路，不调用生图或视频模型。
 
@@ -18,11 +18,11 @@
 
 ## 安装
 
-`v1.8.4` 接受九个确切版本：DSH `0.2.2-rc.1` 至 `rc.5`、`0.3.0-rc.1`、`0.3.0-rc.2`、`0.3.0-rc.3`、`0.3.0-rc.4`，要求 Node.js `^24.22.3 || >=26.13.1`。纳入口径**分两档**：前五版（`0.2.2-rc.1`–`rc.5`）与 `0.3.0-rc.2`、`0.3.0-rc.3`、`0.3.0-rc.4` 均运行了隔离原生 Host 集成（模拟推理）与精确兼容门禁；`0.3.0-rc.1` 是历史上唯一按加载层纳入的条目，保留原口径不改写。`rc.3` 与 `rc.4` 在 Node `24.22.3` 上各自使用独立安装的该版本 SDK 实测通过 `scripts/verify-package.mjs`、`scripts/check-docs.mjs` 与 `integration.mjs`（真实 Host 预设创建、`capabilityIndex`、`serviceLeaks=0`）。所有条目均未接真实供应商。见[兼容性说明](docs/compatibility.md#中文)。
+`v1.8.5` 接受十个确切版本：DSH `0.2.2-rc.1` 至 `rc.5`、`0.3.0-rc.1`、`0.3.0-rc.2`、`0.3.0-rc.3`、`0.3.0-rc.4`、`0.3.0-rc.5`，要求 Node.js `^24.22.3 || >=26.13.1`。纳入口径**分两档**：前五版（`0.2.2-rc.1`–`rc.5`）与 `0.3.0-rc.2`、`0.3.0-rc.3`、`0.3.0-rc.4`、`0.3.0-rc.5` 均运行了隔离原生 Host 集成（模拟推理）与精确兼容门禁；`0.3.0-rc.1` 是历史上唯一按加载层纳入的条目，保留原口径不改写。`rc.5` 在 Node `24.22.3` 上使用独立安装的该版本 SDK 实测通过 `scripts/verify-package.mjs`、`scripts/check-docs.mjs` 与 `integration.mjs`（真实 Host 预设创建、`capabilityIndex`、`serviceLeaks=0`）。所有条目均未接真实供应商。见[兼容性说明](docs/compatibility.md#中文)。
 
 ```sh
 # 当前正式版 / current release
-dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.4
+dsh plugin --profile web add github:lxy0714/dsh-omni-mode#v1.8.5
 ```
 
 或者从 [Releases](https://github.com/lxy0714/dsh-omni-mode/releases) 下载固定版本 TGZ 后，通过 DSH 插件管理器添加。桌面用户使用应用自己的插件管理器及实际 profile，不要把 `web` 原样套到所有部署。

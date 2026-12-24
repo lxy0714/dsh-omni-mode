@@ -4,6 +4,15 @@
 
 ## 中文
 
+### 1.8.5 — 兼容 DSH 0.3.0-rc.5（完整集成实测）
+
+- **兼容门禁扩展**：`engines.dsh` 追加第十个确切版本，现为 `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4 || 0.3.0-rc.5`。功能、`omni` 预设 ID、20 个本地操作、32 个能力目录条目、权限边界与外发边界均未改动。
+- **rc.5 实测**：在 Node `24.22.3` 下为 `@deepseek-ai/dsh@0.3.0-rc.5` 建独立 SDK 安装，经 `DSH_TEST_BASE` 指向该 SDK 运行 `scripts/verify-package.mjs`（`check: PASS`，`compatibleDSH` 十项自检通过，`currentNode: 24.22.3`）、`scripts/check-docs.mjs`（`documentation: PASS`，35 页双语）与 `integration.mjs`（exit=0，`dsh: 0.3.0-rc.5`，`modelCalls: 5`，`eventCount: 55`，`capabilityIndex: true`，`serviceLeaks: 0`）。本机 Windows 上全量仓库测试挂起，`scripts/check-claims.mjs` 未在本地跑完，由 GitHub Ubuntu/Node 24 CI 复核。
+- **为何只改声明**：DSH `0.3.0-rc.4 → 0.3.0-rc.5` 的官方改动集中在 `pwsh` 工具省略 `description` 时的参数兼容与前台命令超时转入后台后的状态显示，未触及本预设使用的 Host 服务、事件、客户端插槽或配置键；仍按项目惯例以真实 Host 集成复跑确认，而不是只看发布说明。
+- **证据**：`capabilities/test-evidence.json` 已重新生成（`packageVersion: 1.8.5`，47 个输入哈希，287 项能力契约测试通过）。
+- **功能代码零改动**：`quality.js`、`adaptive.js`、`pool.js`、`capabilities/`、`media/`、`skills/` 与 `v1.8.4` 逐字节相同；本版只改 `package.json`、`package-lock.json` 的版本与引擎声明、`scripts/verify-package.mjs` 的门禁清单与注释、证据文件和文档。开发依赖仍固定 `0.3.0-rc.2`，未升级。
+- 历史标签 `v1.7.0`、`v1.8.0`、`v1.8.1`、`v1.8.2`、`v1.8.3`、`v1.8.4` 均不改写。
+
 ### 1.8.4 — DSH 0.3.0-rc.3 / rc.4 升级为完整验证
 
 - **口径升级**：`v1.8.3` 把 `0.3.0-rc.3` 与 `0.3.0-rc.4` 按「仅静态核对」纳入；本版为这两个版本各建独立 SDK 安装，实测通过完整门禁与真实 Host 预设集成，故升级为完整验证。`engines.dsh` 内容不变（仍是九个确切版本），变的是这两个条目的证据强度。
@@ -144,6 +153,15 @@
 - 引入跨项目规划、能力发现、执行、验证和交付规则。
 
 ## English
+
+### 1.8.5 — DSH 0.3.0-rc.5 compatibility (full integration run)
+
+- **Gate extension.** `engines.dsh` gains a tenth exact version: `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4 || 0.3.0-rc.5`. Features, the `omni` preset ID, the 20 local operations, 32 catalog entries, authority boundaries and external-sending boundaries are unchanged.
+- **Actual verification on `0.3.0-rc.5`.** On Node `24.22.3` an isolated install of `@deepseek-ai/dsh@0.3.0-rc.5` was created; with `DSH_TEST_BASE` pointing at that SDK, `scripts/verify-package.mjs` returned `check: PASS` with all ten `compatibleDSH` entries self-checked and `currentNode: 24.22.3`, `scripts/check-docs.mjs` returned `documentation: PASS` (35 bilingual pages), and `integration.mjs` exited 0 with `dsh: 0.3.0-rc.5`, `modelCalls: 5`, `eventCount: 55`, `capabilityIndex: true` and `serviceLeaks: 0`. The full repository suite hangs on this Windows machine, so `scripts/check-claims.mjs` did not complete locally; the GitHub Ubuntu/Node 24 CI matrix re-checks it.
+- **Why the declaration is the only code-side change.** The official `0.3.0-rc.4 → 0.3.0-rc.5` changes are limited to the `pwsh` tool accepting an omitted `description` and to the status shown when a foreground command times out into a background job. None touches the Host services, events, client slots or configuration keys this preset uses; the real-Host integration was still re-run by project convention rather than trusting release notes alone.
+- **Evidence.** `capabilities/test-evidence.json` was regenerated (`packageVersion: 1.8.5`, 47 input hashes, 287 capability contract tests passing).
+- **No functional code changes.** `quality.js`, `adaptive.js`, `pool.js`, `capabilities/`, `media/` and `skills/` are byte-identical to `v1.8.4`. This release changes only the version and engine declaration in `package.json` and `package-lock.json`, the gate census and comments in `scripts/verify-package.mjs`, the evidence file and documentation. The development dependency stays pinned at `0.3.0-rc.2`.
+- Historical tags `v1.7.0`, `v1.8.0`, `v1.8.1`, `v1.8.2`, `v1.8.3` and `v1.8.4` are not rewritten.
 
 ### 1.8.2 — compatibility gate admits DSH 0.3.0-rc.2 (full integration run)
 
