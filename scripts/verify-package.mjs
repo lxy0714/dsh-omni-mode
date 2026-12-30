@@ -37,7 +37,10 @@ assert(semver.satisfies(official.version,manifest.engines.dsh,{includePrerelease
 //                       (v1.8.4, Node 24.22.3, separate SDK installs per version)
 //   0.3.0-rc.5          full gate + real-Host preset integration + contract tests
 //                       (v1.8.5, Node 24.22.3, isolated SDK install via npm)
-const compatibleDsh=['0.2.2-rc.1','0.2.2-rc.2','0.2.2-rc.3','0.2.2-rc.4','0.2.2-rc.5','0.3.0-rc.1','0.3.0-rc.2','0.3.0-rc.3','0.3.0-rc.4','0.3.0-rc.5'];
+//   0.4.0-rc.2          full gate + real-Host preset integration + contract tests
+//                       (v1.9.0, Node 24.22.3, isolated SDK install via npm;
+//                        rc.5 re-run with the same code in v1.9.0)
+const compatibleDsh=['0.2.2-rc.1','0.2.2-rc.2','0.2.2-rc.3','0.2.2-rc.4','0.2.2-rc.5','0.3.0-rc.1','0.3.0-rc.2','0.3.0-rc.3','0.3.0-rc.4','0.3.0-rc.5','0.4.0-rc.2'];
 assert.equal(manifest.engines.dsh,compatibleDsh.join(' || '),'engines.dsh must enumerate the compatibility census');
 const {evaluatePluginCompatibility,getDshRuntimeVersion}=await import(pathToFileURL(host.resolve('@deepseek-ai/dsh-app-boot')));
 assert.equal(getDshRuntimeVersion(),official.version,'DSH CLI and app-boot must be the same version');
@@ -48,9 +51,9 @@ for(const accepted of compatibleDsh){
 // Nested/prerelease neighbours and unlisted stable releases are what a
 // continuous interval or a prefix match would have admitted by accident; the
 // census must still refuse them so "wider range" can never be mistaken for
-// "verified support". 0.3.0-rc.5.1 and rc.6 are the untested neighbours after
-// the newly admitted 0.3.0-rc.5.
-for(const rejected of ['0.2.1-rc.5','0.2.2-alpha.3','0.2.2-rc.0','0.2.2-rc.1.1','0.2.2-rc.4.1','0.2.2-rc.5.1','0.2.2-rc.6','0.2.2','0.2.3-rc.1','0.3.0-rc.0','0.3.0-rc.2.1','0.3.0-rc.4.1','0.3.0-rc.5.1','0.3.0-rc.6','0.3.0']){
+// "verified support". The untested 0.4.0 prerelease neighbours and stable
+// 0.4.0 are refused along with the earlier variants.
+for(const rejected of ['0.2.1-rc.5','0.2.2-alpha.3','0.2.2-rc.0','0.2.2-rc.1.1','0.2.2-rc.4.1','0.2.2-rc.5.1','0.2.2-rc.6','0.2.2','0.2.3-rc.1','0.3.0-rc.0','0.3.0-rc.2.1','0.3.0-rc.4.1','0.3.0-rc.5.1','0.3.0-rc.6','0.3.0','0.4.0-alpha.1','0.4.0-alpha.2','0.4.0-alpha.3','0.4.0-rc.1','0.4.0-rc.2.1','0.4.0-rc.3','0.4.0']){
  const result=evaluatePluginCompatibility(manifest,{},rejected);
  assert.equal(result?.exempted,false,`engines.dsh must reject ${rejected} without exemption`);
  assert.equal(result?.requirements['engines.dsh'],manifest.engines.dsh,`expected the manifest gate to reject ${rejected}`);

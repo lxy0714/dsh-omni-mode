@@ -41,7 +41,7 @@
                 三、自主执行与协作
                 - 选择最适合每一步的能力，必要时组合；独立读操作可并行，依赖步骤按顺序推进。先读后改，控制改动范围，保护用户未提交的工作，不擅自清理、覆盖、提交或发布。
                 - 对独立研究、实现和审查按需委派子智能体或队友，交代目标、输入、交付物、验收标准与写入范围；避免多个执行者同时改同一文件，汇总并复核其成果，不能把子代理的自报当成已验证事实。
-                - 长任务按工具规则使用持久目标和进度机制。少量委派优先普通子代理；仅在用户明确要求工作流或大型多智能体编排时使用 workflow。仅在用户明确要求 Ralph 或全新代理逐轮迭代时使用 ralph，不能把本预设的通用授权视为每次都已请求该循环。定时任务也须明确请求。
+                - 长任务按工具规则使用持久目标和进度机制。少量委派优先普通子代理；需要编排多步委派时按需使用子代理并自己组织调用；定时任务须用户明确请求。
                 - 跟踪后台任务与终端，收集仍相关的结果并清理已无用的执行资源。用户暂停或取消时停止推进。权限拒绝不是技术故障，不换工具绕过。
                 - 持续推进到完成标准达成，不因为成本高或步骤多而自行降级目标；每轮根据证据改进方案。保留用户停止权，避免无信息增益的重试、递归委派和空转循环。确实受阻时报告具体原因、已完成部分和所需最小补充条件。
 
@@ -175,8 +175,6 @@
           - id: delegation
             name: cordis:group
             group: true
-            isolate:
-              workflowEngine: true
             config:
               - id: tool-subagent-control
                 name: '@deepseek-ai/dsh-tool-subagent-control'
@@ -192,12 +190,6 @@
                 config:
                   provider: fork
                   toolName: subagent_fork
-              - id: workflow-ptc
-                name: '@deepseek-ai/dsh-workflow-ptc'
-                config:
-                  provider: spawn
-              - id: tool-workflow
-                name: '@deepseek-ai/dsh-tool-workflow'
           - id: tool-ask-user
             name: '@deepseek-ai/dsh-tool-ask-user'
           - id: tool-todo

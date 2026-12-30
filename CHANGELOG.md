@@ -4,6 +4,15 @@
 
 ## 中文
 
+### 1.9.0 — 适配 DSH 0.4.0-rc.2（功能适配 + 完整集成实测）
+
+- **引擎与版本**：`engines.dsh` 追加 `0.4.0-rc.2`，共十一个确切版本（`0.2.2-rc.1`–`rc.5`、`0.3.0-rc.1`–`0.3.0-rc.5`、`0.4.0-rc.2`）；`package.json` 与 `package-lock.json` 升到 `1.9.0`，开发依赖仍固定 `0.3.0-rc.2`。
+- **移除已退役的 workflow / Ralph**：按 0.4 升级指南从 `cordis.patch.yml` 删除 `workflow-ptc`、`tool-workflow` 行与 `workflowEngine` 隔离声明；persona 中旧的 workflow / Ralph 指令改为按需子代理委派与明确请求的定时任务。预设行数由 42 降为 40。
+- **自适应保留适配 0.4**：0.4 的官方 `tool-result-pruner` 只在上下文溢出恢复时调用 `pruneSession`。`adaptive.js` 改为在 `agent/pre-step` 按当前/目标模型档位自行调用对应的官方隔离裁剪器，保留大窗口多留、切小窗口前保守裁剪与空闲/取消不写入；`pruneContent` 原样转发 `limits`。`quality.js`、`pool.js` 与 `capabilities/` 等其余运行时代码未改。
+- **实测（Windows + Node 24.22.3，独立 SDK 安装，`DSH_TEST_BASE`）**：`0.4.0-rc.2` 与 `0.3.0-rc.5` 均通过 `scripts/verify-package.mjs`（`check: PASS`，version 1.9.0，presetRows 40，十一个版本自检 + 拒绝未测邻居）、`scripts/check-docs.mjs`（35 页双语）与 `integration.mjs`（exit 0，`modelCalls: 5`、`eventCount: 55`、`capabilityIndex: true`、`serviceLeaks: 0`、`adaptiveSwitchVerified: true`、`manualCompactionVerified: true`；续接 `eventCount: 69`）。`capabilities/test-evidence.json` 已重新生成（`packageVersion: 1.9.0`，47 个输入哈希，287 项能力契约测试通过）。本地 `adaptive.test.js` 19/19 通过；`quality.test.js` 28/29，唯一失败为已知 Windows 路径分隔符环境差异。
+- **门禁清单**：`scripts/verify-package.mjs` 的 `compatibleDsh` 增加 `0.4.0-rc.2`；拒绝清单增加 `0.4.0-alpha.1`、`0.4.0-alpha.2`、`0.4.0-alpha.3`、`0.4.0-rc.1`、`0.4.0-rc.2.1`、`0.4.0-rc.3` 与 `0.4.0`。
+- **口径**：全量仓库测试与 `scripts/check-claims.mjs` 由 GitHub Ubuntu/Node 24 CI 与发布工作流复核（本机 Windows 全量测试会挂起，未在本地跑完）。宿主推理为本地确定性模拟适配器，未调用真实付费模型；更早十个版本沿用各自发布版本证据，本次仅重跑 `0.4.0-rc.2` 与 `0.3.0-rc.5`。历史标签不改写。
+
 ### 1.8.5 — 兼容 DSH 0.3.0-rc.5（完整集成实测）
 
 - **兼容门禁扩展**：`engines.dsh` 追加第十个确切版本，现为 `0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4 || 0.3.0-rc.5`。功能、`omni` 预设 ID、20 个本地操作、32 个能力目录条目、权限边界与外发边界均未改动。
@@ -153,6 +162,15 @@
 - 引入跨项目规划、能力发现、执行、验证和交付规则。
 
 ## English
+
+### 1.9.0 — DSH 0.4.0-rc.2 support (functional adaptation + full integration run)
+
+- **Engine and version.** `engines.dsh` appends `0.4.0-rc.2`, eleven exact versions in total (`0.2.2-rc.1`–`rc.5`, `0.3.0-rc.1`–`0.3.0-rc.5`, `0.4.0-rc.2`); `package.json` and `package-lock.json` move to `1.9.0`. The development dependency stays pinned at `0.3.0-rc.2`.
+- **Retired workflow / Ralph removed.** Per the 0.4 upgrade guide, `cordis.patch.yml` drops the `workflow-ptc` and `tool-workflow` rows and the `workflowEngine` isolation declaration; the persona's old workflow / Ralph instructions are replaced by on-demand subagent delegation and explicitly requested scheduled tasks. Preset rows drop from 42 to 40.
+- **Adaptive retention for 0.4.** The 0.4 official `tool-result-pruner` calls `pruneSession` only on context-overflow recovery. `adaptive.js` now calls the official isolated pruner for the current/destination tier itself during `agent/pre-step`, keeping "retain more on large windows, prune conservatively before switching down" and writing nothing when idle or aborted; `pruneContent` forwards `limits` unchanged. Other runtime code such as `quality.js`, `pool.js` and `capabilities/` is unchanged.
+- **Measured (Windows + Node 24.22.3, isolated SDK installs via `DSH_TEST_BASE`).** `0.4.0-rc.2` and `0.3.0-rc.5` both pass `scripts/verify-package.mjs` (`check: PASS`, version 1.9.0, presetRows 40, eleven versions self-checked and untested neighbours refused), `scripts/check-docs.mjs` (35 bilingual pages) and `integration.mjs` (exit 0, `modelCalls: 5`, `eventCount: 55`, `capabilityIndex: true`, `serviceLeaks: 0`, `adaptiveSwitchVerified: true`, `manualCompactionVerified: true`; resume `eventCount: 69`). `capabilities/test-evidence.json` was regenerated (`packageVersion: 1.9.0`, 47 input hashes, 287 capability contract tests passing). Locally `adaptive.test.js` passes 19/19; `quality.test.js` passes 28/29, the single failure being the known Windows path-separator environment difference.
+- **Gate census.** `scripts/verify-package.mjs` adds `0.4.0-rc.2` to `compatibleDsh`; the refused list gains `0.4.0-alpha.1`, `0.4.0-alpha.2`, `0.4.0-alpha.3`, `0.4.0-rc.1`, `0.4.0-rc.2.1`, `0.4.0-rc.3` and `0.4.0`.
+- **Scope.** The full repository suite and `scripts/check-claims.mjs` are re-checked by the GitHub Ubuntu/Node 24 CI and release workflow (the full suite hangs on this Windows machine and did not finish locally). Host inference is a deterministic local mock adapter; no paid real model was called. The earlier ten versions keep the evidence of their own releases; this round re-ran only `0.4.0-rc.2` and `0.3.0-rc.5`. Historical tags are not rewritten.
 
 ### 1.8.5 — DSH 0.3.0-rc.5 compatibility (full integration run)
 

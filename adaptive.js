@@ -37,7 +37,7 @@ export function createAdaptiveProvider(pools, llm, warn = console.warn) {
   return {
     config: pools.small.config,
     measureContent: blocks => pools.small.measureContent(blocks),
-    pruneContent: blocks => pools.small.pruneContent(blocks),
+    pruneContent: (blocks, limits) => pools.small.pruneContent(blocks, limits),
     pruneSession(session) {
       // Replacement tool/result events must belong to an open turn. In idle
       // manual compaction, let the official summary transaction run without
@@ -76,6 +76,14 @@ export function createAdaptiveProvider(pools, llm, warn = console.warn) {
           warned = true;
           warn('[全能模式] 模型窗口信息暂不可用，采用保守保留档位；未改变模型或推理设置。');
         }
+      }
+      // DSH 0.4 no longer calls toolResultPruner.pruneSession at ordinary step
+      // boundaries; the official pruner is reserved for overflow recovery.
+      // Keep the preset's adaptive retention by pruning the active turn here,
+      // with the same replay-safe official pool chosen for the destination
+      // model. Idle turns never reach this hook.
+      if (!signal?.aborted && agent.session?.surface?.nodes) {
+        pools[chooseTier(agent.session, pending.get(agent.session))].pruneSession(agent.session);
       }
       // Preserve rejection, cancellation, messages and request-series decisions
       // from all other listeners. Do not catch errors thrown by next().

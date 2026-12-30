@@ -47,10 +47,19 @@ test('idle calls never append replacement tool results outside a turn',()=>{
   assert.deepEqual(p.pruneSession(session(1048576)),{pruned:[],charsRemoved:0});
 });
 test('active provider returns official delegate results unchanged and clears on idle',async()=>{
-  const p=createAdaptiveProvider(pools(),{resolveModelInfo:async()=>({context:{contextWindow:1048576},defaultMaxTokens:4096})});
+  const tracked=pools();
+  let pruneCalls=0;
+  for(const tier of Object.keys(tracked)){
+    const original=tracked[tier].pruneSession;
+    tracked[tier].pruneSession=s=>{pruneCalls++;return original(s);};
+  }
+  const p=createAdaptiveProvider(tracked,{resolveModelInfo:async()=>({context:{contextWindow:1048576},defaultMaxTokens:4096})});
   const s=session(1048576);
+  s.surface={nodes:[]};
   await p.beforeStep({agent:{session:s},modelSelection:{provider:'p',model:'m'}},async()=>null);
+  assert.equal(pruneCalls,1,'pre-step must prune through the selected official pool itself');
   assert.equal(p.pruneSession(s),'large');
+  assert.equal(pruneCalls,2);
   p.markIdle(s);assert.deepEqual(p.pruneSession(s),{pruned:[],charsRemoved:0});
 });
 test('two interleaved sessions do not mutate or share their budget choices',async()=>{

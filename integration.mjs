@@ -81,7 +81,7 @@ if (!phase) {
   const disabled=['llm-deepseek','llm-deepseek-account','llm-pi-ai','session-title-llm','hmr','plugin-manager',
     'tool-bash','tool-pwsh','tool-jobs','tool-fs','tool-fs-search','skill-filesystem','tool-skill','command-goal','tool-goal',
     'plan-mode','compaction-basic','command-compact','tool-result-pruner','tool-subagent-control','tool-subagent','tool-subagent-fork',
-    'workflow-ptc','tool-workflow','agent-instructions','tool-todo','tool-web','spill-policy'];
+    'agent-instructions','tool-todo','tool-web','spill-policy'];
   const extras=[
     ...disabled.map(id=>({id,disabled:true})),
     {id:'session-persistence-jsonl',config:{root:path.join(artifacts,'sessions'),compression:'none'}},
@@ -91,7 +91,6 @@ if (!phase) {
       {id:'workspace',name:'@deepseek-ai/dsh-workspace'},
       {id:'schedule',name:'@deepseek-ai/dsh-schedule'},
       {id:'cordis-host-runner',name:'@deepseek-ai/dsh-cordis-host-runner'},
-      {id:'cordis-inspect-providers',name:'@deepseek-ai/dsh-tool-cordis/host'},
       {id:'agent-preset-registry',name:'@deepseek-ai/dsh-agent-preset-registry',config:{default:'omni'}},
     ]},
   ];
