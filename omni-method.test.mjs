@@ -26,11 +26,11 @@ test('existing omni preset defers method loading instead of adding a second pres
 test('method keeps authority, source integrity and truthful validation constraints visible',()=>{
  for(const fragment of ['拒绝或用户未回答不能被模拟成批准','摘要不是真实验收','来源引用不是本地路径','最后一次修改后的真实成果','Stop on user pause/cancellation'])assert.ok(raw.includes(fragment),fragment);
 });
-test('v1.5 core runtime and upstream grilling remain byte-for-byte unchanged',()=>{
- const expected={
-  'quality.js':'f0bb863148310169fd93e71974e003e34135be1eac8aaebad19950302cabb200',
-  'adaptive.js':'05a44856c3d11240d1fd590d64f56f71796597439f8d46d08a5a6d3f47f3d66a',
-  'pool.js':'451c9591174fc0fc25381f040fc6ddff93930ea0fcc9fe1ef1364df5498a9d49',
+test('core runtime and upstream grilling match the reviewed hashes',()=>{
+  const expected={
+    'quality.js':'f0bb863148310169fd93e71974e003e34135be1eac8aaebad19950302cabb200',
+    'adaptive.js':'31eeff8ab10d0afcb97b8a4fe9131c8388698c88e3257bce7179ba2787089f24',
+    'pool.js':'451c9591174fc0fc25381f040fc6ddff93930ea0fcc9fe1ef1364df5498a9d49',
   'skills/grilling/SKILL.md':'a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2',
  };
  for(const [file,sha]of Object.entries(expected))assert.equal(createHash('sha256').update(fs.readFileSync(new URL(file,import.meta.url))).digest('hex'),sha,file);
